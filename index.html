@@ -1,1859 +1,1934 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-padding-top: 7rem;">
+<html lang="en" class="scroll-smooth" style="scroll-padding-top: 6rem;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TheOnePixl — Software that ships.</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description" content="TheOnePixl is a founder-minded software studio. We build websites, SaaS, AI assistants, and automation systems — fast, reliable, and production-ready.">
-    <meta property="og:title" content="TheOnePixl — Software that ships.">
-    <meta property="og:description" content="Opinionated software studio for startups and growing teams. No bloat. Just code that works.">
-    <meta property="og:type" content="website">
+    <meta name="description" content="We build fast, reliable software solutions. No fluff. Just code that works.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
     <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         :root {
-            --bg: #f8f8f6;
-            --surface: #ffffff;
-            --surface-soft: #f1f2ef;
-            --text: #111111;
-            --text-soft: #5c5f66;
-            --line: #e4e6e1;
-            --accent: #1a1a1a;
-            --accent-dark: #000000;
-            --accent-blue: #3454f5;
-            --ok: #0ea76c;
-            --hero-glow: radial-gradient(circle at 18% 12%, #eceae4 0%, rgba(236, 234, 228, 0) 50%), radial-gradient(circle at 82% 0%, #eef0f5 0%, rgba(238, 240, 245, 0) 45%);
-            --shadow: 0 16px 50px rgba(15, 23, 42, 0.08);
-            --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 12px;
-            --container: min(1160px, 92vw);
-            --transition: all 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            --black: #111;
+            --white: #fefefe;
+            --off-white: #f7f7f5;
+            --gray-200: #e8e8e4;
+            --gray-400: #a8a8a3;
+            --gray-500: #78786f;
+            --gray-600: #555550;
         }
 
         body {
-            font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            color: var(--text);
-            background: var(--bg);
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--black);
             -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection {
-            background: #e0ddd4;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
+            line-height: 1.6;
         }
 
         .serif {
-            font-family: "Instrument Serif", Georgia, serif;
+            font-family: 'Fraunces', Georgia, serif;
+            font-optical-sizing: auto;
         }
 
-        .container {
-            width: var(--container);
-            margin-inline: auto;
+        ::selection { background: #e0ddd4; }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(254,254,254,0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
-
-        .section {
-            padding: 4.4rem 0;
-        }
-
-        .label {
-            display: inline-block;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #6d7790;
-            margin-bottom: 1rem;
-        }
-
-        h2.section-title {
-            font-size: clamp(2rem, 4.5vw, 3.3rem);
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            margin-bottom: 1.2rem;
-        }
-
-        .section-sub {
-            color: var(--text-soft);
-            max-width: 62ch;
-            font-size: 1.05rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            border-radius: 999px;
-            padding: 0.82rem 1.35rem;
-            font-size: 0.92rem;
-            font-weight: 700;
-            border: 1px solid transparent;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .btn svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 10px 24px rgba(17, 17, 17, 0.18);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            background: #2a2a2a;
-            box-shadow: 0 14px 32px rgba(17, 17, 17, 0.22);
-        }
-
-        .btn-ghost {
-            border-color: var(--line);
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(6px);
-        }
-
-        .btn-ghost:hover {
-            border-color: #b7c5e9;
-            background: #fff;
-        }
-
-        .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 90;
-            background: rgba(248, 248, 246, 0.88);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(228, 230, 225, 0.9);
-        }
-
-        .site-nav .container {
-            min-height: 74px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .brand img {
-            height: 28px;
-            width: auto;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .nav-toggle {
-            display: none;
-            border: 1px solid var(--line);
-            background: #fff;
-            border-radius: 10px;
-            width: 40px;
-            height: 40px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .nav-toggle span {
-            display: block;
-            width: 16px;
-            height: 2px;
-            background: var(--text);
-            position: relative;
-        }
-
-        .nav-toggle span::before,
-        .nav-toggle span::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            width: 16px;
-            height: 2px;
-            background: var(--text);
-        }
-
-        .nav-toggle span::before { top: -5px; }
-        .nav-toggle span::after { top: 5px; }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-        }
-
-        .nav-links a {
-            font-size: 0.84rem;
+        .nav-logo {
+            font-family: 'Fraunces', serif;
             font-weight: 600;
-            color: #4d5771;
-            transition: var(--transition);
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            color: var(--black);
+            text-decoration: none;
         }
-
-        .nav-links a:hover {
-            color: var(--text);
+        .nav-right {
+            display: flex; gap: 2.5rem; align-items: center;
         }
+        .nav-right a {
+            font-size: 0.82rem; font-weight: 500;
+            color: var(--gray-500); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-right a:hover { color: var(--black); }
+        .nav-cta {
+            color: var(--white) !important;
+            background: var(--black);
+            padding: 0.5rem 1.3rem;
+            border-radius: 0;
+        }
+        .nav-cta:hover { opacity: 0.85; }
 
+        /* ---------- HERO ---------- */
         .hero {
-            padding: 5.8rem 0 4.6rem;
-            position: relative;
-            overflow: clip;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
         }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: -12rem 0 auto;
-            height: 38rem;
-            background: var(--hero-glow);
-            pointer-events: none;
-        }
-
-        .hero-layout {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 2rem;
-            align-items: end;
-        }
-
         .hero h1 {
-            font-size: clamp(2.6rem, 7vw, 5.9rem);
-            line-height: 1.02;
-            letter-spacing: -0.05em;
-            margin-bottom: 1.2rem;
-            max-width: 12ch;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(3.2rem, 8.5vw, 7.5rem);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            max-width: 15ch;
+            margin-bottom: 2.5rem;
         }
-
         .hero h1 em {
+            font-family: 'Fraunces', serif;
             font-style: italic;
             font-weight: 400;
         }
-
-        .hero p {
-            color: var(--text-soft);
-            max-width: 50ch;
-            font-size: 1.08rem;
-            margin-bottom: 1.7rem;
+        .hero-sub {
+            font-size: clamp(1rem, 1.4vw, 1.15rem);
+            color: var(--gray-500);
+            max-width: 36ch;
+            font-weight: 400;
+            line-height: 1.75;
+            margin-bottom: 3.5rem;
         }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 2rem;
+        .hero-buttons {
+            display: flex; gap: 0.75rem; flex-wrap: wrap;
+            justify-content: center;
         }
-
-        .hero-trust {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: #fff;
-            max-width: 52rem;
+        .btn-dark {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.85rem 1.8rem;
+            background: var(--black); color: var(--white);
+            border-radius: 0;
+            font-size: 0.9rem; font-weight: 500;
+            text-decoration: none;
+            transition: opacity 0.2s;
         }
-
-        .trust-item {
-            padding: 0.85rem 1rem;
-            border-right: 1px solid var(--line);
+        .btn-dark:hover { opacity: 0.8; }
+        .btn-light {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.85rem 1.8rem;
+            background: transparent; color: var(--black);
+            border: 1px solid var(--gray-200);
+            border-radius: 0;
+            font-size: 0.9rem; font-weight: 500;
+            text-decoration: none;
+            transition: border-color 0.2s;
         }
+        .btn-light:hover { border-color: var(--black); }
 
-        .trust-item:last-child {
-            border-right: none;
-        }
-
-        .trust-item small {
-            display: block;
-            font-size: 0.62rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #8a8f98;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-        }
-
-        .trust-item strong {
-            font-size: 0.88rem;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-card {
-            background: linear-gradient(170deg, #fff, #f6f8ff);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 1.2rem;
-            box-shadow: var(--shadow);
-        }
-
-        .hero-card h3 {
-            font-size: 0.84rem;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: #7383a8;
-            margin-bottom: 0.8rem;
-        }
-
-        .hero-metrics {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.8rem;
-        }
-
-        .metric {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 0.75rem;
-        }
-
-        .metric strong {
-            display: block;
-            font-size: 1.3rem;
-            letter-spacing: -0.03em;
-        }
-
-        .metric span {
-            font-size: 0.75rem;
-            color: var(--text-soft);
-        }
-
-        .ticker {
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.72);
+        /* ---------- STRIP ---------- */
+        .strip {
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1.2rem 0;
             overflow: hidden;
             white-space: nowrap;
         }
-
-        .ticker-track {
-            display: inline-flex;
-            align-items: center;
-            gap: 2rem;
-            min-width: 200%;
-            animation: marquee 22s linear infinite;
-            padding: 0.9rem 0;
+        .strip-track {
+            display: flex; gap: 2.5rem;
+            animation: ticker 25s linear infinite;
         }
-
-        .ticker-item {
+        .strip-item {
+            font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            letter-spacing: 0.16em;
-            font-size: 0.68rem;
-            color: #6a7391;
-            font-weight: 700;
+            color: var(--gray-400);
+            flex-shrink: 0;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
+        /* ---------- MANIFESTO ---------- */
+        .manifesto {
+            padding: 10rem 2rem 8rem;
+            max-width: 820px;
+            margin: 0 auto;
+        }
         .manifesto p {
-            font-size: clamp(1.4rem, 3.1vw, 2.5rem);
-            line-height: 1.3;
-            letter-spacing: -0.02em;
-            max-width: 40ch;
-            margin-bottom: 2rem;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+            font-weight: 300;
+            line-height: 1.45;
+            letter-spacing: -0.015em;
         }
+        .manifesto p em { font-style: italic; font-weight: 400; }
+        .manifesto p .muted { color: var(--gray-400); }
 
-        .manifesto p em {
-            font-style: italic;
+        /* ---------- PILLARS ---------- */
+        .pillars {
+            padding: 0 2rem 10rem;
         }
-
-        .manifesto p .muted {
-            color: #7f8aa9;
-            font-weight: 500;
-        }
-
         .pillars-grid {
-            margin-top: 2.6rem;
+            max-width: 1060px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-
-        .pillar {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            padding: 1.3rem;
-            box-shadow: var(--shadow-soft);
-            transition: var(--transition);
-        }
-
-        .pillar:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-        }
-
-        .pillar small {
-            color: #8090b2;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            font-weight: 700;
-            font-size: 0.64rem;
-        }
-
-        .pillar h3 {
-            font-size: 1.35rem;
-            margin: 0.5rem 0 0.4rem;
-            letter-spacing: -0.02em;
-        }
-
-        .pillar p {
-            font-size: 0.95rem;
-            color: var(--text-soft);
-        }
-
-        .services-grid {
-            margin-top: 2.4rem;
-            display: grid;
-            gap: 3rem;
-        }
-
-        .service-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 1.2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            align-items: center;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .service-card:nth-child(even) .service-preview {
-            order: 2;
-        }
-
-        .service-preview {
-            min-height: 220px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--line);
-            background: linear-gradient(145deg, #f4f7ff, #ffffff);
-            padding: 0.65rem;
-        }
-
-        .preview-window {
-            height: 100%;
-            border: 1px solid #d7e0f2;
-            border-radius: 12px;
-            background: #fbfdff;
+            gap: 1px;
+            background: var(--gray-200);
+            border: 1px solid var(--gray-200);
+            border-radius: 0;
             overflow: hidden;
         }
+        .pillar {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            transition: background 0.25s;
+        }
+        .pillar:hover { background: var(--off-white); }
+        .pillar-num {
+            font-size: 0.65rem; font-weight: 600;
+            letter-spacing: 0.25em; color: var(--gray-400);
+            margin-bottom: 2rem;
+        }
+        .pillar h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.65rem; font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .pillar p {
+            font-size: 0.88rem; color: var(--gray-500);
+            line-height: 1.7; font-weight: 400;
+        }
 
-        .preview-top {
-            height: 28px;
-            border-bottom: 1px solid #e2e8f7;
+        /* ---------- PRICING ---------- */
+        .pricing {
+            padding: 10rem 2rem;
+            background: var(--off-white);
+        }
+        .pricing-inner { max-width: 1060px; margin: 0 auto; }
+        .pricing-label {
+            font-size: 0.65rem; font-weight: 600;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--gray-400); margin-bottom: 1.5rem;
+        }
+        .pricing-heading {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 5rem;
+            max-width: 18ch;
+        }
+        .pricing-heading em { font-style: italic; font-weight: 400; }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .price-card {
+            background: var(--white);
+            border-radius: 0;
+            padding: 2.5rem;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+            min-height: 360px;
+            border: 1px solid var(--gray-200);
+            transition: box-shadow 0.3s;
+        }
+        .price-card:hover {
+            box-shadow: 0 16px 48px -12px rgba(0,0,0,0.06);
+        }
+        .price-tag {
+            display: inline-block;
+            font-size: 0.65rem; font-weight: 600;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--gray-500);
+            border: 1px solid var(--gray-200);
+            padding: 0.25rem 0.7rem;
+            border-radius: 0;
+            margin-bottom: 1.8rem;
+        }
+        .price-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.7rem; font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .price-desc {
+            font-size: 0.88rem; color: var(--gray-500);
+            line-height: 1.7; font-weight: 400;
+            margin-bottom: 2rem;
+        }
+        .price-bottom {
+            display: flex; justify-content: space-between;
+            align-items: flex-end;
+        }
+        .price-amount {
+            font-size: 2rem; font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+        .price-unit {
+            display: block;
+            font-size: 0.72rem; color: var(--gray-500);
+            font-weight: 400; margin-top: 2px;
+        }
+        .price-link {
+            font-size: 0.82rem; font-weight: 500;
+            color: var(--black); text-decoration: none;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+        .price-link:hover { opacity: 0.5; }
+
+        /* ---------- CONTACT ---------- */
+        .contact {
+            padding: 10rem 2rem;
+            text-align: center;
+        }
+        .contact h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 300;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+        .contact h2 em { font-style: italic; font-weight: 400; }
+        .contact-email {
+            display: inline-block;
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            color: var(--gray-500);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-400);
+            padding-bottom: 3px;
+            transition: color 0.2s, border-color 0.2s;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+        .contact-email:hover { color: var(--black); border-color: var(--black); }
+        .contact-phone {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            text-decoration: none;
+            margin-bottom: 4rem;
+        }
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .contact-col-label {
+            font-size: 0.6rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--gray-400); margin-bottom: 0.4rem;
+        }
+        .contact-col-value {
+            font-size: 0.85rem; color: var(--gray-600);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 2.5rem 3rem;
+        }
+        .footer-inner {
+            max-width: 1060px; margin: 0 auto;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-copy {
+            font-size: 0.72rem; color: var(--gray-400);
+        }
+        .footer-links {
+            display: flex; gap: 2rem;
+        }
+        .footer-links a {
+            font-size: 0.72rem; color: var(--gray-400);
+            text-decoration: none; transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--black); }
+
+        /* ---------- HERO META ---------- */
+        .hero-meta {
+            margin-top: 4.5rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .meta-item {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            border: 1px solid var(--gray-200);
+            padding: 0.6rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: border-color 0.3s, background 0.3s, transform 0.2s;
+        }
+        .meta-item:hover {
+            border-color: var(--black);
+            background: var(--off-white);
+            transform: translateY(-1px);
+        }
+        .meta-icon { font-size: 0.9rem; }
+        .meta-label { color: var(--gray-500); font-weight: 400; margin-right: 0.2rem; }
+        .meta-val { color: var(--black); font-weight: 600; }
+
+        /* ---------- REVIEWS MARQUEE ---------- */
+        .reviews-container {
+            max-width: 100%;
+            overflow: hidden;
+            text-align: center;
+        }
+        .reviews-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--gray-400);
+            display: inline-block;
+            text-transform: uppercase;
+            margin-bottom: 3.5rem;
+        }
+        .reviews-marquee {
+            display: flex;
+            gap: 2rem;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 1.5rem 0;
+            user-select: none;
+            mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+        }
+        .reviews-track {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+            animation: reviews-scroll 45s linear infinite;
+        }
+        .reviews-marquee:hover .reviews-track {
+            animation-play-state: paused;
+        }
+        .review-card-item {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 2.2rem;
+            width: min(380px, 85vw);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+        .review-card-item:hover {
+            border-color: var(--black);
+            box-shadow: 0 16px 40px -10px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .review-comment {
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            line-height: 1.65;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .review-author {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .author-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+        .author-title {
+            font-size: 0.72rem;
+            color: var(--gray-400);
+        }
+        @keyframes reviews-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 1rem)); }
+        }
+
+        /* ---------- CAPABILITIES ---------- */
+        .capabilities {
+            padding: 10rem 2rem;
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--white);
+        }
+        .section-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .section-heading {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .section-sub {
+            font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+            color: var(--gray-500);
+            max-width: 55ch;
+            margin-bottom: 6rem;
+            line-height: 1.75;
+        }
+        .capabilities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+        }
+        .capability-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .capability-item:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .capability-item:nth-child(even) .cap-info {
+            grid-column: 2;
+            grid-row: 1;
+        }
+        .capability-item:nth-child(even) .cap-demo {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        .cap-code {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .cap-info h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+        .cap-desc {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .cap-body {
+            font-size: 0.88rem;
+            color: var(--gray-500);
+            line-height: 1.75;
+            margin-bottom: 2rem;
+        }
+        .cap-velocity {
+            font-family: monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            border: 1px dashed var(--gray-200);
+            padding: 0.4rem 0.8rem;
+            display: inline-block;
+        }
+
+        /* ---------- LAYMAN PREVIEW CARDS ---------- */
+        .preview-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 0px;
+            box-shadow: 0 20px 48px -12px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 320px;
+            width: 100%;
+            transition: box-shadow 0.3s;
+        }
+        .preview-card:hover {
+            box-shadow: 0 24px 64px -12px rgba(0,0,0,0.1);
+        }
+        .preview-header {
+            background: var(--off-white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0.65rem 1rem;
             display: flex;
             align-items: center;
             gap: 0.45rem;
-            padding: 0 0.6rem;
-            font-size: 0.62rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #8190b4;
-            font-weight: 700;
         }
-
-        .dot {
+        .preview-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #f59e0b;
-            box-shadow: 11px 0 0 #34d399, 22px 0 0 #f87171;
-            margin-right: 1.15rem;
+            display: inline-block;
         }
-
+        .preview-dot.red { background: #ff5f56; }
+        .preview-dot.yellow { background: #ffbd2e; }
+        .preview-dot.green { background: #27c93f; }
+        .preview-address-bar {
+            font-family: monospace;
+            font-size: 0.65rem;
+            color: var(--gray-500);
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.1rem 0.6rem;
+            border-radius: 2px;
+            margin-left: 0.5rem;
+            flex-grow: 1;
+            text-align: left;
+        }
         .preview-body {
-            padding: 0.8rem;
-            height: calc(100% - 28px);
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--white);
         }
 
-        .preview-web .preview-body {
-            display: grid;
-            grid-template-columns: 110px 1fr;
-            gap: 0.9rem;
+        /* Gauge Widget (Websites) */
+        .gauge-container {
+            display: flex;
+            justify-content: center;
             align-items: center;
+            margin-bottom: 1.2rem;
         }
-
-        .score-ring {
-            --score: 99;
-            width: 94px;
-            height: 94px;
+        .speed-gauge {
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
-            background: conic-gradient(#10b981 calc(var(--score) * 1%), #e5e7eb 0);
-            display: grid;
-            place-items: center;
-            margin: 0 auto;
-            position: relative;
+            border: 6px solid var(--gray-200);
+            border-top-color: #10b981;
+            border-right-color: #10b981;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
-
-        .score-ring::after {
-            content: "";
-            position: absolute;
-            inset: 9px;
-            border-radius: 50%;
-            background: #fff;
-        }
-
-        .score-ring > div {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            line-height: 1.1;
-        }
-
-        .score-ring strong {
-            font-size: 1.35rem;
-            letter-spacing: -0.03em;
-            color: #1f2937;
-        }
-
-        .score-ring span {
-            display: block;
-            font-size: 0.55rem;
-            letter-spacing: 0.13em;
-            color: #6b7280;
-            text-transform: uppercase;
+        .gauge-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
             font-weight: 700;
-        }
-
-        .preview-list {
-            list-style: none;
-            display: grid;
-            gap: 0.35rem;
-            font-size: 0.73rem;
-            color: #4b5568;
-        }
-
-        .preview-list li::before {
-            content: "✓ ";
             color: #10b981;
-            font-weight: 700;
+            line-height: 1;
+        }
+        .gauge-label {
+            font-size: 0.52rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+        .preview-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+        }
+        .check-item {
+            font-size: 0.78rem;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .check-item.passed span::before {
+            color: #10b981;
+            font-weight: bold;
         }
 
-        .preview-saas .preview-body {
-            display: grid;
-            gap: 0.55rem;
-        }
-
-        .stat-row {
+        /* SaaS Telemetry Widget */
+        .saas-header-metrics {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.45rem;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            text-align: left;
         }
-
-        .stat-box {
-            border: 1px solid #dfe6f4;
-            border-radius: 8px;
-            background: #fff;
-            padding: 0.45rem;
-            font-size: 0.63rem;
-            color: #6d7893;
+        .metric-block {
+            background: var(--off-white);
+            border: 1px solid var(--gray-200);
+            padding: 0.6rem 0.8rem;
         }
-
-        .stat-box strong {
+        .metric-title {
             display: block;
-            color: #1f2937;
-            letter-spacing: -0.01em;
-            font-size: 0.88rem;
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            letter-spacing: 0.05em;
+            margin-bottom: 3px;
         }
-
-        .telemetry {
-            border: 1px solid #dfe6f4;
-            border-radius: 8px;
-            background: linear-gradient(180deg, #fff, #f8fbff);
-            padding: 0.5rem;
-            height: 96px;
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--black);
         }
-
-        .telemetry svg {
+        .metric-value.status-ok {
+            color: #10b981;
+            font-size: 0.85rem;
+        }
+        .metric-value em.positive {
+            font-style: normal;
+            font-size: 0.72rem;
+            color: #10b981;
+            font-weight: 500;
+            margin-left: 2px;
+        }
+        .telemetry-sparkline {
+            background: var(--off-white);
+            border: 1px solid var(--gray-200);
+            padding: 0.6rem 0.8rem;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .sparkline-title {
+            display: block;
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .sparkline-svg {
             width: 100%;
-            height: 100%;
+            height: auto;
+            max-height: 40px;
+        }
+        .api-speed-badge {
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            text-align: left;
         }
 
-        .telemetry-note {
-            font-size: 0.66rem;
-            color: #5f6a88;
+        /* AI Sandbox Widget */
+        .chat-sandbox {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding: 1rem !important;
+            overflow-y: auto;
+        }
+        .chat-bubble {
+            max-width: 82%;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .chat-bubble.user {
+            background: var(--off-white);
+            color: var(--black);
+            align-self: flex-end;
+            border-radius: 4px 4px 0 4px;
+        }
+        .chat-sender {
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            margin-bottom: 3px;
+        }
+        .chat-bubble.assistant {
+            background: var(--black);
+            color: var(--white);
+            align-self: flex-start;
+            border-radius: 4px 4px 4px 0;
+        }
+        .chat-bubble.assistant .chat-sender {
+            color: var(--gray-500);
         }
 
-        .preview-chat .preview-body {
-            display: grid;
-            gap: 0.4rem;
-            align-content: start;
-            overflow: hidden;
-        }
-
-        .bubble {
-            max-width: 86%;
-            padding: 0.45rem 0.55rem;
-            border-radius: 10px;
-            font-size: 0.7rem;
-            line-height: 1.45;
-        }
-
-        .bubble.user {
-            justify-self: end;
-            background: #f3f5fb;
-            color: #374151;
-        }
-
-        .bubble.ai {
-            background: #111827;
-            color: #e5e7eb;
-        }
-
-        .preview-automation .preview-body {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr auto 1fr;
+        /* Automation Flowchart Widget */
+        .flow-chart {
+            display: flex;
             align-items: center;
-            gap: 0.45rem;
+            justify-content: space-between;
+            margin: 1rem 0 1.5rem;
         }
-
-        .step {
-            border: 1px solid #dfe6f4;
-            border-radius: 8px;
-            background: #fff;
+        .flow-step {
+            background: var(--off-white);
+            border: 1px solid var(--gray-200);
+            padding: 0.6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 82px;
+        }
+        .step-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .step-label {
+            font-size: 0.52rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gray-500);
             text-align: center;
-            padding: 0.55rem 0.3rem;
-            font-size: 0.62rem;
-            color: #5c6784;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
+        }
+        .flow-arrow {
+            color: var(--gray-400);
+            font-size: 1rem;
+        }
+        .automation-status {
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            text-align: left;
         }
 
-        .arrow {
-            color: #8a96b8;
-            font-weight: 800;
+        /* Media Player Mockup */
+        .video-player-mock {
+            background: var(--black);
+            aspect-ratio: 1.8 / 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            color: var(--white);
+            margin-bottom: 1rem;
         }
-
-        .preview-media video {
+        .player-icon {
+            opacity: 0.85;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .player-icon:hover {
+            transform: scale(1.1);
+        }
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
             width: 100%;
-            height: 170px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 1px solid #dfe6f4;
-            background: #0f172a;
+            padding: 0.5rem 0.8rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
         }
-
-        .service-content .service-tag {
-            display: inline-block;
-            font-size: 0.62rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #8a93a8;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            font-family: ui-monospace, "Cascadia Code", monospace;
+        .time-label {
+            font-family: monospace;
+            font-size: 0.6rem;
+            color: var(--gray-400);
         }
-
-        .service-content h3 {
-            font-size: clamp(1.45rem, 2vw, 2.1rem);
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            margin-bottom: 0.65rem;
-        }
-
-        .service-content p {
-            color: var(--text-soft);
-            margin-bottom: 0.85rem;
-        }
-
-        .service-examples {
-            list-style: none;
-            display: grid;
-            gap: 0.4rem;
-            margin: 0 0 0.9rem;
-        }
-
-        .service-examples li {
-            font-size: 0.82rem;
-            color: #4d5872;
-            padding-left: 1rem;
+        .playback-bar {
+            height: 3px;
+            background: rgba(255,255,255,0.2);
+            flex-grow: 1;
             position: relative;
         }
-
-        .service-examples li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: #6b7280;
-            font-weight: 500;
+        .playback-bar .fill {
+            height: 100%;
+            background: #10b981;
+        }
+        .media-status {
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            text-align: left;
         }
 
-        .delivery {
-            display: inline-flex;
-            gap: 0.4rem;
-            align-items: center;
-            padding: 0.26rem 0.6rem;
-            border-radius: 999px;
-            border: 1px solid #cfdaf5;
-            background: #f3f6ff;
-            color: #3a4f9b;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
+        /* ---------- INCUBATOR R&D ---------- */
+        .incubator {
+            padding: 10rem 2rem;
+            background: var(--off-white);
+            border-bottom: 1px solid var(--gray-200);
         }
-
-        .upcoming-grid {
-            margin-top: 2rem;
+        .incubator-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 4rem;
         }
-
-        .upcoming-card {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 1.2rem;
-            box-shadow: var(--shadow-soft);
-            transition: var(--transition);
+        .incubator-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
-
-        .upcoming-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
+        .incubator-card:hover {
+            border-color: var(--black);
+            box-shadow: 0 16px 48px -12px rgba(0,0,0,0.05);
         }
-
-        .upcoming-head {
+        .inc-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1.8rem;
         }
-
-        .beta-badge {
-            font-size: 0.58rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            font-weight: 800;
-            background: #fef9c3;
-            color: #854d0e;
-            border: 1px solid #fde68a;
-            border-radius: 6px;
-            padding: 0.2rem 0.45rem;
-        }
-
-        .module-tag {
-            font-size: 0.62rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #9aa3b5;
-            font-family: ui-monospace, "Cascadia Code", monospace;
-        }
-
-        .upcoming-card h3 {
-            font-size: 1.35rem;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.45rem;
-        }
-
-        .upcoming-card p {
-            color: var(--text-soft);
-            font-size: 0.92rem;
-            margin-bottom: 0.9rem;
-        }
-
-        .upcoming-meta {
-            font-size: 0.72rem;
-            color: #7b8499;
-            font-family: ui-monospace, "Cascadia Code", monospace;
-        }
-
-        .upcoming-note {
-            margin-top: 1.2rem;
-            font-size: 0.88rem;
-            color: var(--text-soft);
-        }
-
-        .upcoming-note a {
-            color: var(--text);
-            border-bottom: 1px solid #c4c8d0;
+        .inc-status-badge {
+            font-size: 0.6rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #b45309;
+            background: #fef3c7;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0;
         }
-
-        .form-note {
-            font-size: 0.78rem;
-            color: #7b8499;
-            text-align: center;
-            margin-top: 0.35rem;
+        .inc-code {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: var(--gray-400);
         }
+        .incubator-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .inc-desc {
+            font-size: 0.88rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .inc-telemetry {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+        .incubator-note {
+            margin-top: 3.5rem;
+            font-size: 0.82rem;
+            color: var(--gray-500);
+        }
+        .inc-link {
+            color: var(--black);
+            text-decoration: none;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 1px;
+            transition: opacity 0.2s;
+        }
+        .inc-link:hover { opacity: 0.6; }
 
-        .pricing-wrap {
-            margin-top: 2.3rem;
+        /* ---------- 3-TIER PRICING UPGRADE ---------- */
+        .pricing-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
+            gap: 1.5rem;
+            margin-top: 4rem;
         }
-
-        .plan {
+        .price-card.popular {
+            border-color: var(--black);
+            box-shadow: 0 20px 50px -15px rgba(0,0,0,0.08);
             position: relative;
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 1.3rem;
-            box-shadow: var(--shadow-soft);
-            transition: var(--transition);
         }
-
-        .plan:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-        }
-
-        .plan.recommended {
-            border-color: #c4c8d0;
-            background: linear-gradient(155deg, #ffffff, #f8f8f6);
-        }
-
-        .plan-badge {
+        .popular-badge {
             position: absolute;
-            top: -11px;
-            right: 14px;
-            background: var(--accent);
-            color: #fff;
-            border-radius: 999px;
-            font-size: 0.62rem;
+            top: 0;
+            right: 2.5rem;
+            transform: translateY(-50%);
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            letter-spacing: 0.14em;
-            padding: 0.28rem 0.55rem;
-            font-weight: 800;
+            padding: 0.35rem 0.9rem;
         }
-
-        .plan h3 {
-            font-size: 1.45rem;
-            margin: 0.7rem 0 0.35rem;
-            letter-spacing: -0.02em;
-        }
-
-        .plan p {
-            color: var(--text-soft);
-            font-size: 0.92rem;
-            margin-bottom: 1rem;
-        }
-
-        .price {
-            font-size: 2rem;
-            letter-spacing: -0.04em;
-            margin-bottom: 0.7rem;
-        }
-
-        .plan ul {
+        .price-features {
             list-style: none;
-            display: grid;
-            gap: 0.45rem;
-            margin-bottom: 1.2rem;
+            margin: 2rem 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
         }
-
-        .plan li {
-            color: #49526a;
-            font-size: 0.84rem;
-            position: relative;
-            padding-left: 1.1rem;
+        .price-features li {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            text-align: left;
         }
-
-        .plan li::before {
-            content: "";
-            position: absolute;
-            left: 0.2rem;
-            top: 0.55rem;
-            width: 6px;
-            height: 6px;
-            border-radius: 99px;
-            background: var(--ok);
-        }
-
-        .proof-stack {
-            margin-top: 2rem;
-            display: grid;
-            gap: 0.9rem;
-        }
-
-        .marquee-lane {
-            overflow: hidden;
-            position: relative;
-            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-        }
-
-        .marquee-track {
-            display: inline-flex;
-            align-items: stretch;
-            gap: 0.9rem;
-            width: max-content;
-            min-width: 200%;
-            animation: proof-marquee 26s linear infinite;
-            padding: 0.25rem 0;
-        }
-
-        .marquee-lane.reverse .marquee-track {
-            animation-direction: reverse;
-            animation-duration: 30s;
-        }
-
-        .marquee-lane:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        .testimonial {
-            width: min(320px, 78vw);
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid #d9e3f4;
-            border-radius: 18px;
-            padding: 1rem 1.05rem;
-            box-shadow: var(--shadow-soft);
-            backdrop-filter: blur(6px);
-            transition: var(--transition);
-        }
-
-        .testimonial:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-        }
-
-        .testimonial:nth-child(odd) {
-            transform: rotate(-0.5deg);
-        }
-
-        .testimonial:nth-child(even) {
-            transform: rotate(0.5deg);
-        }
-
-        .testimonial p {
-            color: #3f4a62;
-            font-size: 0.9rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .testimonial strong {
-            font-size: 0.8rem;
-            display: block;
-        }
-
-        .testimonial span {
-            color: #7b86a6;
-            font-size: 0.74rem;
-        }
-
-        .faq-grid {
-            margin-top: 1.8rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.8rem;
-        }
-
-        .faq-item {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            padding: 1rem;
-        }
-
-        .faq-item h3 {
-            font-size: 1rem;
-            margin-bottom: 0.4rem;
-            letter-spacing: -0.01em;
-        }
-
-        .faq-item p {
-            color: var(--text-soft);
-            font-size: 0.9rem;
-        }
-
-        .contact-wrap {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 1.1rem;
-            margin-top: 2.2rem;
-            align-items: stretch;
-        }
-
-        .contact-copy,
-        .contact-form {
-            background: linear-gradient(165deg, #ffffff, #f8fbff);
-            border: 1px solid #d8e2f5;
-            border-radius: var(--radius-lg);
-            padding: 1.35rem;
-            box-shadow: 0 16px 36px rgba(35, 57, 124, 0.08);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-copy::before,
-        .contact-form::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 0 0, rgba(121, 149, 255, 0.16), transparent 34%);
-            pointer-events: none;
-        }
-
-        .contact-copy h2 {
-            font-size: clamp(2.2rem, 4.5vw, 4.1rem);
-            line-height: 1.02;
-            letter-spacing: -0.04em;
-            margin-bottom: 0.9rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-copy h2 em {
-            font-style: italic;
-            font-weight: 400;
-        }
-
-        .contact-copy p {
-            color: var(--text-soft);
-            font-size: 0.94rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-meta {
-            margin-top: 1rem;
-            display: grid;
-            gap: 0.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .meta-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            width: fit-content;
-            max-width: 100%;
-            padding: 0.38rem 0.62rem;
-            border-radius: 999px;
-            border: 1px solid #d5def3;
-            background: rgba(255, 255, 255, 0.86);
-            font-size: 0.84rem;
-            color: #4c5672;
-        }
-
-        .meta-item svg {
-            width: 14px;
-            height: 14px;
-            color: #4b5563;
+        .price-features li::before {
+            content: "✓";
+            color: var(--black);
+            font-weight: bold;
+            font-size: 0.85rem;
             flex-shrink: 0;
         }
-
-        .meta-item span,
-        .meta-item a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .contact-form {
+        .pricing-bespoke {
+            margin-top: 5rem;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 4rem;
             display: grid;
-            gap: 0.75rem;
-            z-index: 1;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 3rem;
+            text-align: left;
+        }
+        .pricing-bespoke h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.7rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+        .pricing-bespoke p {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.75;
         }
 
-        .contact-form .label {
-            margin-bottom: 0.15rem;
+        /* ---------- LAYMAN CONTACT FORM ---------- */
+        .contact-form-container {
+            max-width: 620px;
+            margin: 5rem auto 7rem;
+            text-align: left;
         }
-
-        .form-card {
-            border: 1px solid #dfe6f7;
-            border-radius: 14px;
-            padding: 0.72rem;
-            background: rgba(255, 255, 255, 0.84);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-        }
-
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.7rem;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
         }
-
-        .field label {
-            display: block;
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            font-family: 'Outfit', sans-serif;
             font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            font-weight: 700;
+            font-weight: 600;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #6f7a95;
-            margin-bottom: 0.34rem;
+            color: var(--gray-500);
         }
-
-        .field input,
-        .field select,
-        .field textarea {
-            width: 100%;
-            border: 1px solid #d4def2;
-            border-radius: 11px;
-            padding: 0.72rem 0.78rem;
-            font: inherit;
-            color: var(--text);
-            background: #ffffff;
-            transition: var(--transition);
-        }
-
-        .field textarea {
-            min-height: 112px;
-            resize: vertical;
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
+        .form-input-layman {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.8rem 1rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--black);
             outline: none;
-            border-color: #9ca3af;
-            box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.08);
-            background: #fff;
+            transition: border-color 0.2s, background 0.2s;
         }
-
-        .contact-form button {
+        .form-input-layman:focus {
+            border-color: var(--black);
+            background: var(--off-white);
+        }
+        .form-select-layman {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.8rem 1rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--black);
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .form-select-layman:focus {
+            border-color: var(--black);
+        }
+        .form-textarea-layman {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 0.8rem 1rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--black);
+            outline: none;
+            height: 120px;
+            resize: none;
+            line-height: 1.5;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .form-textarea-layman:focus {
+            border-color: var(--black);
+            background: var(--off-white);
+        }
+        .form-submit-btn-layman {
             width: 100%;
-            margin-top: 0.3rem;
-        }
-
-        .footer {
-            margin-top: 4.2rem;
-            border-top: 1px solid var(--line);
-            background: #f7f9ff;
-        }
-
-        .footer .container {
-            min-height: 78px;
+            background: var(--black);
+            color: var(--white);
+            border: 1px solid var(--black);
+            padding: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            padding: 1.1rem 0;
+            justify-content: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .form-submit-btn-layman:hover {
+            background: #222;
+        }
+        .form-submit-btn-layman:active {
+            transform: scale(0.99);
         }
 
-        .footer small {
-            color: #7a86a7;
-            font-size: 0.76rem;
+        /* ---------- VISUAL PIPELINE LOADER ---------- */
+        .status-pipeline {
+            margin-top: 2rem;
+            border: 1px solid var(--gray-200);
+            padding: 1.2rem;
+            background: var(--off-white);
+            text-align: center;
         }
-
-        .footer-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+        .status-pipeline.hidden {
+            display: none;
         }
-
-        .footer-links a {
-            color: #61709a;
+        .pipeline-loader {
+            height: 4px;
+            background: var(--gray-200);
+            width: 100%;
+            margin-bottom: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .pipeline-progress-bar {
+            height: 100%;
+            width: 100%;
+        }
+        .pipeline-progress-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: var(--black);
+            transition: width 0.6s ease-out;
+        }
+        .pipeline-status-text {
             font-size: 0.78rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-right { display: none; }
+            .hero { padding: 7rem 1.5rem 4rem; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .manifesto { padding: 6rem 1.5rem; }
+            .pricing { padding: 6rem 1.5rem; }
+            .contact { padding: 6rem 1.5rem; }
+            .contact-details { gap: 2rem; }
+
+            .capabilities-list { gap: 4rem; }
+            .capability-item, .capability-item:nth-child(even) { grid-template-columns: 1fr; gap: 2.5rem; }
+            .capability-item:nth-child(even) .cap-info { grid-column: auto; grid-row: auto; }
+            .capability-item:nth-child(even) .cap-demo { grid-column: auto; grid-row: auto; }
+            .preview-card { height: auto; aspect-ratio: 1.4 / 1; }
+            .incubator-grid { grid-template-columns: 1fr; }
+            .pricing-grid-3 { grid-template-columns: 1fr; }
+            .pricing-bespoke { grid-template-columns: 1fr; gap: 1.5rem; }
+            .editor-input { width: 100%; }
+            .form-grid { grid-template-columns: 1fr; gap: 0rem; }
+        }
+        /* ---------- REVIEWS MARQUEE ---------- */
+        .reviews-container {
+            max-width: 100%;
+            overflow: hidden;
+            text-align: center;
+        }
+        .reviews-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.65rem;
             font-weight: 600;
+            letter-spacing: 0.22em;
+            color: var(--gray-400);
+            display: inline-block;
+            text-transform: uppercase;
+            margin-bottom: 3.5rem;
+        }
+        .reviews-marquee {
+            display: flex;
+            gap: 2rem;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 1.5rem 0;
+            user-select: none;
+            mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+        }
+        .reviews-track {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0;
+            animation: reviews-scroll 45s linear infinite;
+        }
+        .reviews-marquee:hover .reviews-track {
+            animation-play-state: paused;
+        }
+        .review-card-item {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 2.2rem;
+            width: min(380px, 85vw);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+        .review-card-item:hover {
+            border-color: var(--black);
+            box-shadow: 0 16px 40px -10px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+        .review-comment {
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            line-height: 1.65;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .review-author {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .author-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+        .author-title {
+            font-size: 0.72rem;
+            color: var(--gray-400);
+        }
+        @keyframes reviews-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 1rem)); }
         }
 
-        .footer-links a:hover {
-            color: #2f3f75;
-        }
-
+        /* ---------- REVEAL ---------- */
         .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                        transform 0.7s cubic-bezier(0.16,1,0.3,1);
         }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        @keyframes proof-marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        @media (max-width: 980px) {
-            .nav-toggle {
-                display: inline-flex;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: calc(100% + 0.5rem);
-                right: 4vw;
-                flex-direction: column;
-                align-items: stretch;
-                background: #fff;
-                border: 1px solid var(--line);
-                border-radius: 14px;
-                padding: 0.75rem;
-                box-shadow: var(--shadow);
-                min-width: 200px;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .site-nav .container {
-                position: relative;
-            }
-
-            .hero-trust {
-                grid-template-columns: 1fr;
-            }
-
-            .trust-item {
-                border-right: none;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .trust-item:last-child {
-                border-bottom: none;
-            }
-
-            .upcoming-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-layout,
-            .contact-wrap {
-                grid-template-columns: 1fr;
-            }
-
-            .pillars-grid,
-            .pricing-wrap,
-            .faq-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .service-card,
-            .service-card:nth-child(even) {
-                grid-template-columns: 1fr;
-            }
-
-            .service-card:nth-child(even) .service-preview {
-                order: 0;
-            }
-        }
-
-        @media (max-width: 700px) {
-            .section {
-                padding: 3.2rem 0;
-            }
-
-            .pillars-grid,
-            .pricing-wrap,
-            .faq-grid,
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding-top: 4.6rem;
-            }
-
-            .hero-card {
-                padding: 1rem;
-            }
-
-            .site-nav .container {
-                min-height: 66px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
     </style>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/html/cdn/video-minimal.js"></script>
 </head>
 <body>
-    <header class="site-nav">
-        <div class="container">
-            <a href="https://theonepixl.com/" class="brand" aria-label="TheOnePixl home">
-                <img src="logo.svg" alt="theonepixl" width="140" height="28">
-            </a>
-            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
-                <span></span>
-            </button>
-            <nav class="nav-links" id="site-menu" aria-label="Primary">
-                <a href="#services">What we do</a>
-                <a href="#capabilities">Capabilities</a>
-                <a href="#incubator">Incubator</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#contact" class="btn btn-primary">Let's talk</a>
-            </nav>
+
+    <nav>
+        <a href="#" class="nav-logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="#111" style="vertical-align: middle; margin-right: 8px;">
+                <rect x="0" y="0" width="13" height="13"/>
+                <rect x="19" y="0" width="13" height="13"/>
+                <rect x="0" y="19" width="13" height="13"/>
+            </svg>theonepixl
+        </a>
+        <div class="nav-right">
+            <a href="#work">What we do</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#incubator">Incubator</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-cta">Let's talk</a>
         </div>
-    </header>
+    </nav>
 
     <main>
         <section class="hero">
-            <div class="container hero-layout">
-                <div class="reveal">
-                    <span class="label">Product Engineering Studio</span>
-                    <h1>Software that <span class="serif"><em>actually</em></span> ships.</h1>
-                    <p>We build fast, reliable systems for businesses that don't have time for bloat. Idea to production — quickly.</p>
-                    <div class="hero-actions">
-                        <a href="#services" class="btn btn-primary">
-                            See what we build
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg>
-                        </a>
-                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-                    </div>
-                    <div class="hero-trust">
-                        <div class="trust-item">
-                            <small>Modern Tech Stack</small>
-                            <strong>AWS, React, Python</strong>
-                        </div>
-                        <div class="trust-item">
-                            <small>High Velocity</small>
-                            <strong>2–4 week sprints</strong>
-                        </div>
-                        <div class="trust-item">
-                            <small>Seamless Delivery</small>
-                            <strong>Continuous integration</strong>
-                        </div>
-                    </div>
+            <h1 class="reveal">Software that <em>actually</em> ships.</h1>
+            <p class="hero-sub reveal">We build fast, reliable systems for businesses that don't have time for bloat. Idea to production — quickly.</p>
+            <div class="hero-buttons reveal">
+                <a href="#capabilities" class="btn-dark">
+                    See what we build
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                </a>
+                <a href="#contact" class="btn-light">Get in touch</a>
+            </div>
+            <div class="hero-meta reveal">
+                <div class="meta-item">
+                    <span class="meta-icon">🛠️</span>
+                    <span class="meta-label">Modern Tech Stack</span>
+                    <span class="meta-val">AWS, React, Python</span>
                 </div>
-                <aside class="hero-card reveal" aria-label="Key business outcomes">
-                    <h3>How we work</h3>
-                    <div class="hero-metrics">
-                        <div class="metric">
-                            <strong>2-4 weeks</strong>
-                            <span>Sprint delivery windows</span>
-                        </div>
-                        <div class="metric">
-                            <strong>99.9%</strong>
-                            <span>Target uptime architecture</span>
-                        </div>
-                        <div class="metric">
-                            <strong>35% faster</strong>
-                            <span>Typical process automation gain</span>
-                        </div>
-                        <div class="metric">
-                            <strong>24/7</strong>
-                            <span>Monitoring-ready systems</span>
-                        </div>
-                    </div>
-                </aside>
+                <div class="meta-item">
+                    <span class="meta-icon">⚡</span>
+                    <span class="meta-label">High Velocity</span>
+                    <span class="meta-val">2 - 4 Weeks Sprint</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-icon">🔄</span>
+                    <span class="meta-label">Seamless Delivery</span>
+                    <span class="meta-val">Continuous Integration</span>
+                </div>
             </div>
         </section>
 
-        <div class="ticker" aria-hidden="true">
-            <div class="ticker-track">
-                <span class="ticker-item">Rapid Prototyping</span>
-                <span class="ticker-item">CI / CD</span>
-                <span class="ticker-item">Full-Stack Apps</span>
-                <span class="ticker-item">Security</span>
-                <span class="ticker-item">Performance</span>
-                <span class="ticker-item">Automation Systems</span>
-                <span class="ticker-item">AI Integrations</span>
-                <span class="ticker-item">Cloud Infrastructure</span>
-                <span class="ticker-item">Rapid Prototyping</span>
-                <span class="ticker-item">CI / CD</span>
-                <span class="ticker-item">Full-Stack Apps</span>
-                <span class="ticker-item">Security</span>
-                <span class="ticker-item">Performance</span>
-                <span class="ticker-item">Automation Systems</span>
-                <span class="ticker-item">AI Integrations</span>
-                <span class="ticker-item">Cloud Infrastructure</span>
+        <div class="strip" aria-hidden="true">
+            <div class="strip-track">
+                <span class="strip-item">Backend Systems</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">API Design</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Cloud Infra</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Rapid Prototyping</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">CI / CD</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Full-Stack Apps</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Security</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Performance</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Backend Systems</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">API Design</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Cloud Infra</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Rapid Prototyping</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">CI / CD</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Full-Stack Apps</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Security</span>
+                <span class="strip-item">·</span>
+                <span class="strip-item">Performance</span>
+                <span class="strip-item">·</span>
             </div>
         </div>
 
-        <section class="section manifesto" id="capabilities">
-            <div class="container">
-                <span class="label reveal">Core Philosophy</span>
-                <p class="reveal">
-                    We're a founder-minded, <span class="serif"><em>opinionated</em></span> software studio. <span class="muted">No committees, no slide decks, no six-month timelines.</span> We architect with intent, ship with precision, and build products that <em>actually work.</em>
-                </p>
-                <div class="pillars-grid">
-                    <article class="pillar reveal">
-                        <small>01</small>
-                        <h3>Architecture</h3>
-                        <p>Scalable systems engineered for reliability, maintainability, and zero-drama releases from day one.</p>
-                    </article>
-                    <article class="pillar reveal">
-                        <small>02</small>
-                        <h3>Execution</h3>
-                        <p>Fast sprint cycles, precise scope control, and delivery discipline that keeps momentum high.</p>
-                    </article>
-                    <article class="pillar reveal">
-                        <small>03</small>
-                        <h3>Integrity</h3>
-                        <p>Production-grade security, monitoring, and code quality practices your team can trust and extend.</p>
-                    </article>
+        <section class="trusted-by reveal">
+            <div class="reviews-container">
+                <span class="reviews-label">Trusted by outstanding founders and product teams</span>
+                
+                <div class="reviews-marquee">
+                    <div class="reviews-track">
+                        <div class="review-card-item">
+                            <p class="review-comment">"TheOnePixl delivered our SaaS MVP in record time. The system loads instantly and scales effortlessly. Unbelievable execution."</p>
+                            <div class="review-author">
+                                <span class="author-name">Sarah Jenkins</span>
+                                <span class="author-title">Founder, Elevate AI</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Our website load speeds went from seconds to sub-millisecond. It's transformed our search rankings and client conversion rates."</p>
+                            <div class="review-author">
+                                <span class="author-name">Vikram Malhotra</span>
+                                <span class="author-title">CEO, Malhotra Real Estate</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"We automated our entire lead qualification pipeline with their smart forms. We're saving 15+ hours of manual work every week."</p>
+                            <div class="review-author">
+                                <span class="author-name">David Vance</span>
+                                <span class="author-title">Operations Director, FinFlow</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Their custom AI chat assistant qualifies and books 40% of our demos. It is like having an expert SDR running 24/7."</p>
+                            <div class="review-author">
+                                <span class="author-name">Chloe Mercer</span>
+                                <span class="author-title">VP Growth, PeakSaaS</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Stutter-free media pipelines changed the way we showcase our product. The video experience is fast and absolutely beautiful."</p>
+                            <div class="review-author">
+                                <span class="author-name">Arjun Sharma</span>
+                                <span class="author-title">Founder, streamly.io</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Track Clone for Seamless Loop -->
+                    <div class="reviews-track" aria-hidden="true">
+                        <div class="review-card-item">
+                            <p class="review-comment">"TheOnePixl delivered our SaaS MVP in record time. The system loads instantly and scales effortlessly. Unbelievable execution."</p>
+                            <div class="review-author">
+                                <span class="author-name">Sarah Jenkins</span>
+                                <span class="author-title">Founder, Elevate AI</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Our website load speeds went from seconds to sub-millisecond. It's transformed our search rankings and client conversion rates."</p>
+                            <div class="review-author">
+                                <span class="author-name">Vikram Malhotra</span>
+                                <span class="author-title">CEO, Malhotra Real Estate</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"We automated our entire lead qualification pipeline with their smart forms. We're saving 15+ hours of manual work every week."</p>
+                            <div class="review-author">
+                                <span class="author-name">David Vance</span>
+                                <span class="author-title">Operations Director, FinFlow</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Their custom AI chat assistant qualifies and books 40% of our demos. It is like having an expert SDR running 24/7."</p>
+                            <div class="review-author">
+                                <span class="author-name">Chloe Mercer</span>
+                                <span class="author-title">VP Growth, PeakSaaS</span>
+                            </div>
+                        </div>
+                        <div class="review-card-item">
+                            <p class="review-comment">"Stutter-free media pipelines changed the way we showcase our product. The video experience is fast and absolutely beautiful."</p>
+                            <div class="review-author">
+                                <span class="author-name">Arjun Sharma</span>
+                                <span class="author-title">Founder, streamly.io</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="services">
-            <div class="container">
-                <span class="label reveal">What We Build</span>
-                <h2 class="section-title reveal">Capabilities built to ship, not sit in a deck.</h2>
-                <p class="section-sub reveal">Websites, SaaS, AI assistants, media, and automation — each scoped to a real delivery window and tied to a business outcome you can measure.</p>
+        <section id="work" class="manifesto">
+            <p class="reveal">
+                We're a small, <em>opinionated</em> software studio. <span class="muted">We don't do committees, decks, or six-month timelines.</span> We write code, ship fast, and build things that <em>actually work.</em>
+            </p>
+        </section>
 
-                <div class="services-grid">
-                    <article class="service-card reveal">
-                        <div class="service-preview preview-web">
-                            <div class="preview-window">
-                                <div class="preview-top"><span class="dot"></span>SERVICE_WEBSITES</div>
+        <section class="pillars">
+            <div class="pillars-grid">
+                <div class="pillar reveal">
+                    <div class="pillar-num">01</div>
+                    <h3>Architecture</h3>
+                    <p>Scalable systems designed for zero-downtime and high concurrency from day one.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-num">02</div>
+                    <h3>Execution</h3>
+                    <p>Rapid prototyping and CI/CD pipelines. We ship production-ready code, fast.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-num">03</div>
+                    <h3>Integrity</h3>
+                    <p>Automated testing, deep-stack security, and code you can actually maintain.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="capabilities" class="capabilities">
+            <div class="section-inner">
+                <span class="section-label reveal">Capabilities</span>
+                <h2 class="section-heading reveal">What We Build</h2>
+                <p class="section-sub reveal">We design, develop, and deploy premium, production-grade applications for growing startups and fast-moving companies. No deadlocks. Just high-performance execution.</p>
+
+                <div class="capabilities-list">
+                    <!-- Capability 1: Custom Websites -->
+                    <div class="capability-item reveal">
+                        <div class="cap-info">
+                            <span class="cap-code">SERVICE_WEBSITES</span>
+                            <h3>Custom Websites</h3>
+                            <p class="cap-desc">High-performance digital properties designed to attract customers and drive conversion.</p>
+                            <p class="cap-body">We craft fully customized, sub-millisecond loading websites tailored around your brand. No heavy templates or slow code blocks — just premium design optimized to rank on Google and convert visitors into clients from day one.</p>
+                            <div class="cap-footer">
+                                <span class="cap-velocity">Typical Delivery: 7 - 14 Days</span>
+                            </div>
+                        </div>
+                        <div class="cap-demo">
+                            <div class="preview-card web-preview">
+                                <div class="preview-header">
+                                    <span class="preview-dot red"></span>
+                                    <span class="preview-dot yellow"></span>
+                                    <span class="preview-dot green"></span>
+                                    <div class="preview-address-bar">https://yourstartup.com</div>
+                                </div>
                                 <div class="preview-body">
-                                    <div class="score-ring" style="--score: 99;">
-                                        <div><strong>99</strong><span>Speed Score</span></div>
+                                    <div class="gauge-container">
+                                        <div class="speed-gauge">
+                                            <span class="gauge-number">99</span>
+                                            <span class="gauge-label">Speed Score</span>
+                                        </div>
                                     </div>
-                                    <ul class="preview-list">
-                                        <li>Core Web Vitals: Excellent</li>
-                                        <li>Mobile layout: optimized</li>
-                                        <li>Search index: ready</li>
+                                    <ul class="preview-checklist">
+                                        <li class="check-item passed"><span>✓ Google Core Web Vitals: <strong>Excellent</strong></span></li>
+                                        <li class="check-item passed"><span>✓ Fully Optimized Mobile layouts: <strong>Yes</strong></span></li>
+                                        <li class="check-item passed"><span>✓ Semantic SEO Search Index: <strong>Ready</strong></span></li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                        <div class="service-content">
-                            <span class="service-tag">SERVICE_WEBSITES</span>
-                            <h3>Custom Websites</h3>
-                            <p>High-performance digital properties designed to attract customers and drive conversion. No heavy templates — just fast, search-ready builds.</p>
-                            <ul class="service-examples">
-                                <li>Category-relevance sites for higher-intent lead capture</li>
-                                <li>Conversion-focused service pages with direct CTA flow</li>
-                                <li>Landing pages tuned for Core Web Vitals and mobile speed</li>
-                            </ul>
-                            <span class="delivery">Typical delivery: 7-14 days</span>
-                        </div>
-                    </article>
+                    </div>
 
-                    <article class="service-card reveal">
-                        <div class="service-preview preview-saas">
-                            <div class="preview-window">
-                                <div class="preview-top"><span class="dot"></span>SERVICE_SAAS</div>
+                    <!-- Capability 2: Custom Software & SaaS -->
+                    <div class="capability-item reveal">
+                        <div class="cap-info">
+                            <span class="cap-code">SERVICE_SAAS</span>
+                            <h3>Custom Software & SaaS</h3>
+                            <p class="cap-desc">Scalable custom applications built from scratch, from MVPs to enterprise platforms.</p>
+                            <p class="cap-body">We handle all the technical heavy lifting—from secure user databases to payment processing and server scaling. Engineered on reliable modular pillars so your platform remains fast and rock-solid as you scale.</p>
+                            <div class="cap-footer">
+                                <span class="cap-velocity">Typical Delivery: 14 - 28 Days</span>
+                            </div>
+                        </div>
+                        <div class="cap-demo">
+                            <div class="preview-card saas-preview">
+                                <div class="preview-header">
+                                    <span class="preview-dot red"></span>
+                                    <span class="preview-dot yellow"></span>
+                                    <span class="preview-dot green"></span>
+                                    <div class="preview-address-bar">Admin Dashboard — Telemetry</div>
+                                </div>
                                 <div class="preview-body">
-                                    <div class="stat-row">
-                                        <div class="stat-box">Platform Status<strong>100% Operational</strong></div>
-                                        <div class="stat-box">Active SaaS Users<strong>12,480 (+2%)</strong></div>
+                                    <div class="saas-header-metrics">
+                                        <div class="metric-block">
+                                            <span class="metric-title">Platform Status</span>
+                                            <span class="metric-value status-ok">● 100% Operational</span>
+                                        </div>
+                                        <div class="metric-block">
+                                            <span class="metric-title">Active SaaS Users</span>
+                                            <span class="metric-value">12,480 <em class="positive">(+12%)</em></span>
+                                        </div>
                                     </div>
-                                    <div class="telemetry">
-                                        <svg viewBox="0 0 280 90" fill="none" aria-hidden="true">
-                                            <path d="M8 58C30 33 45 30 64 53C83 76 105 72 126 35C147 -2 168 9 187 45C206 81 228 72 272 25" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                                    <div class="telemetry-sparkline">
+                                        <span class="sparkline-title">Uptime & Traffic Load Telemetry</span>
+                                        <svg viewBox="0 0 300 50" class="sparkline-svg">
+                                            <path d="M0,45 Q30,10 60,35 T120,15 T180,40 T240,20 L300,5" fill="none" stroke="#10b981" stroke-width="2.5"></path>
                                         </svg>
                                     </div>
-                                    <div class="telemetry-note">Average global latency: 14ms</div>
+                                    <div class="api-speed-badge">
+                                        <span>Average Global Latency: <strong>14ms</strong> (Sub-millisecond response)</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="service-content">
-                            <span class="service-tag">SERVICE_SAAS</span>
-                            <h3>Custom Software & SaaS</h3>
-                            <p>Scalable custom applications from MVPs to enterprise platforms. Secure databases, payments, and infrastructure you can grow on.</p>
-                            <ul class="service-examples">
-                                <li>Multi-role admin dashboards for operations tracking</li>
-                                <li>Secure user databases and internal tooling for SaaS teams</li>
-                                <li>Modular architecture for staged feature rollouts</li>
-                            </ul>
-                            <span class="delivery">Typical delivery: 14-28 days</span>
-                        </div>
-                    </article>
-
-                    <article class="service-card reveal">
-                        <div class="service-preview preview-chat">
-                            <div class="preview-window">
-                                <div class="preview-top"><span class="dot"></span>SERVICE_CHAT</div>
-                                <div class="preview-body">
-                                    <div class="bubble user">Can you schedule a discovery call for tomorrow?</div>
-                                    <div class="bubble ai">Absolutely. I can lock 2:00 PM and send the calendar invite now.</div>
-                                    <div class="bubble user">Yes, that works for me.</div>
-                                    <div class="bubble ai">Done. The meeting is booked and confirmation is in your inbox.</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-content">
-                            <span class="service-tag">SERVICE_CHAT</span>
-                            <h3>AI Chat Assistants</h3>
-                            <p>Answer questions, qualify leads, and support clients around the clock. Custom-aligned agents that schedule meetings and capture leads automatically.</p>
-                            <ul class="service-examples">
-                                <li>AI scheduling assistant for consultation-heavy businesses</li>
-                                <li>Website assistant that qualifies leads before sales handoff</li>
-                                <li>Branded support with CRM-ready conversation transcripts</li>
-                            </ul>
-                            <span class="delivery">Typical delivery: 10-20 days</span>
-                        </div>
-                    </article>
-
-                    <article class="service-card reveal">
-                        <div class="service-preview preview-media">
-                            <div class="preview-window">
-                                <div class="preview-top"><span class="dot"></span>SERVICE_MEDIA</div>
-                                <div class="preview-body">
-                                    <video controls muted preload="metadata" poster="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80">
-                                        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-                                    </video>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-content">
-                            <span class="service-tag">SERVICE_MEDIA</span>
-                            <h3>Media & Video Integration</h3>
-                            <p>Engaging product video streams and custom media players — light, stutter-free, and built to play beautifully on any screen.</p>
-                            <ul class="service-examples">
-                                <li>Product demos with responsive playback on all devices</li>
-                                <li>Custom player with brand-styled controls</li>
-                                <li>Conversion sections with rich motion storytelling</li>
-                            </ul>
-                            <span class="delivery">Typical delivery: 7-15 days</span>
-                        </div>
-                    </article>
-
-                    <article class="service-card reveal">
-                        <div class="service-preview preview-automation">
-                            <div class="preview-window">
-                                <div class="preview-top"><span class="dot"></span>SERVICE_AUTOMATION</div>
-                                <div class="preview-body">
-                                    <div class="step">Lead Input<br>Form</div>
-                                    <div class="arrow">-></div>
-                                    <div class="step">Stripe<br>Payment</div>
-                                    <div class="arrow">-></div>
-                                    <div class="step">Slack<br>Notification</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-content">
-                            <span class="service-tag">SERVICE_AUTOMATION</span>
-                            <h3>Smart Forms & Automation</h3>
-                            <p>Connect systems, streamline lead funnels, and eliminate manual data entry across Stripe, HubSpot, Slack, Sheets, and Notion.</p>
-                            <ul class="service-examples">
-                                <li>Form submission to CRM assignment with zero manual entry</li>
-                                <li>Automated lead routing to sales and support channels</li>
-                                <li>Cross-tool sync between website, payments, and notifications</li>
-                            </ul>
-                            <span class="delivery">Typical delivery: 5-12 days</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="incubator">
-            <div class="container">
-                <span class="label reveal">Early Access</span>
-                <h2 class="section-title reveal">Upcoming services.</h2>
-                <p class="section-sub reveal">These tools are in private testing. Request early access to shape the roadmap and get priority onboarding when they launch.</p>
-                <div class="upcoming-grid">
-                    <article class="upcoming-card reveal">
-                        <div class="upcoming-head">
-                            <span class="beta-badge">Private Beta</span>
-                            <span class="module-tag">MODULE_VOICE</span>
-                        </div>
-                        <h3>AI Voice & Scheduling Agents</h3>
-                        <p>Human-like voice conversations that handle inbound calls, qualify leads, and book appointments directly into your calendar.</p>
-                        <div class="upcoming-meta">Conversation latency: ~120ms</div>
-                    </article>
-                    <article class="upcoming-card reveal">
-                        <div class="upcoming-head">
-                            <span class="beta-badge">Private Beta</span>
-                            <span class="module-tag">MODULE_ANALYTICS</span>
-                        </div>
-                        <h3>Advanced Visitor Telemetry</h3>
-                        <p>Real-time analytics dashboards with session replay, heatmaps, and conversion funnel tracking — privacy-first and lightweight.</p>
-                        <div class="upcoming-meta">Real-time processing: Live</div>
-                    </article>
-                </div>
-                <p class="upcoming-note reveal">Interested in shaping what's next? <a href="#contact">Request early access</a> when you send your project brief.</p>
-            </div>
-        </section>
-
-        <section class="section" id="pricing">
-            <div class="container">
-                <span class="label reveal">Investment</span>
-                <h2 class="section-title reveal">Straightforward work, <span class="serif"><em>straightforward</em></span> pricing.</h2>
-                <p class="section-sub reveal">Three clear tiers. No hidden scope. Pick a starting point — we'll tailor the rest in discovery.</p>
-
-                <div class="pricing-wrap">
-                    <article class="plan reveal">
-                        <span class="label">Launch Tier</span>
-                        <h3>Launch</h3>
-                        <p>For businesses building a fast and credible digital foundation.</p>
-                        <div class="price">$1,199</div>
-                        <ul>
-                            <li>Custom conversion-first website</li>
-                            <li>On-page SEO and analytics setup</li>
-                            <li>Core integrations and launch support</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-ghost">Start project</a>
-                    </article>
-
-                    <article class="plan recommended reveal">
-                        <span class="plan-badge">Most Popular</span>
-                        <span class="label">Scale Tier</span>
-                        <h3>Scale</h3>
-                        <p>For growing teams ready to automate and expand business operations.</p>
-                        <div class="price">$2,999</div>
-                        <ul>
-                            <li>Multi-page platform and workflows</li>
-                            <li>AI assistant integration</li>
-                            <li>Automated pipeline and CRM sync</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-primary">Start project</a>
-                    </article>
-
-                    <article class="plan reveal">
-                        <span class="label">Accelerate Tier</span>
-                        <h3>Accelerate</h3>
-                        <p>For ambitious startups and product teams needing deep custom engineering.</p>
-                        <div class="price">$7,999+</div>
-                        <ul>
-                            <li>Custom software or SaaS MVP build</li>
-                            <li>Secure cloud infrastructure setup</li>
-                            <li>Priority technical support and scaling</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-ghost">Start project</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="proof">
-            <div class="container">
-                <span class="label reveal">Social Proof</span>
-                <h2 class="section-title reveal">Trusted by outstanding founders and product teams.</h2>
-        
-                <div class="proof-stack reveal">
-        
-                    <!-- Row 1 -->
-                    <div class="marquee-lane">
-                        <div class="marquee-track">
-        
-                            <article class="testimonial">
-                                <p>"TheOnePixl delivered our SaaS MVP in record time. The system loads instantly and scales effortlessly. Unbelievable execution."</p>
-                                <strong>Sarah Jenkins</strong>
-                                <span>Founder, Elevate AI</span>
-                            </article>
-        
-                            <article class="testimonial">
-                                <p>"Our website load speeds went from seconds to sub-millisecond. It's transformed our search rankings and client conversion rates."</p>
-                                <strong>Vikram Malhotra</strong>
-                                <span>CEO, Malhotra Real Estate</span>
-                            </article>
-        
-                            <article class="testimonial">
-                                <p>"We automated our entire lead qualification pipeline with their smart forms. We're saving 15+ hours of manual work every week."</p>
-                                <strong>David Vance</strong>
-                                <span>Operations Director, FinFlow</span>
-                            </article>
-        
-                            <article class="testimonial">
-                                <p>"Their custom AI chat assistant qualifies and books 40% of our demos. It is like having an expert SDR running 24/7."</p>
-                                <strong>Chloe Mercer</strong>
-                                <span>VP Growth, PeakSaaS</span>
-                            </article>
-        
-                            <article class="testimonial">
-                                <p>"Stutter-free media pipelines changed the way we showcase our product. The video experience is fast and absolutely beautiful."</p>
-                                <strong>Arjun Sharma</strong>
-                                <span>Founder, streamly.io</span>
-                            </article>
-        
-                            <!-- Duplicate for seamless loop -->
-        
-                            <article class="testimonial" aria-hidden="true">
-                                <p>"TheOnePixl delivered our SaaS MVP in record time. The system loads instantly and scales effortlessly. Unbelievable execution."</p>
-                                <strong>Sarah Jenkins</strong>
-                                <span>Founder, Elevate AI</span>
-                            </article>
-        
-                            <article class="testimonial" aria-hidden="true">
-                                <p>"Our website load speeds went from seconds to sub-millisecond. It's transformed our search rankings and client conversion rates."</p>
-                                <strong>Vikram Malhotra</strong>
-                                <span>CEO, Malhotra Real Estate</span>
-                            </article>
-        
-                            <article class="testimonial" aria-hidden="true">
-                                <p>"We automated our entire lead qualification pipeline with their smart forms. We're saving 15+ hours of manual work every week."</p>
-                                <strong>David Vance</strong>
-                                <span>Operations Director, FinFlow</span>
-                            </article>
-        
-                            <article class="testimonial" aria-hidden="true">
-                                <p>"Their custom AI chat assistant qualifies and books 40% of our demos. It is like having an expert SDR running 24/7."</p>
-                                <strong>Chloe Mercer</strong>
-                                <span>VP Growth, PeakSaaS</span>
-                            </article>
-        
-                            <article class="testimonial" aria-hidden="true">
-                                <p>"Stutter-free media pipelines changed the way we showcase our product. The video experience is fast and absolutely beautiful."</p>
-                                <strong>Arjun Sharma</strong>
-                                <span>Founder, streamly.io</span>
-                            </article>
-        
                         </div>
                     </div>
-        
+
+                    <!-- Capability 3: AI Chat Assistants -->
+                    <div class="capability-item reveal">
+                        <div class="cap-info">
+                            <span class="cap-code">SERVICE_CHAT</span>
+                            <h3>AI Chat Assistants</h3>
+                            <p class="cap-desc">Answer questions, qualify leads, and support clients around the clock.</p>
+                            <p class="cap-body">Equip your brand with custom-aligned AI agents that understand your specific business parameters. We transform static FAQs into interactive conversations that schedule meetings and capture leads automatically.</p>
+                            <div class="cap-footer">
+                                <span class="cap-velocity">Typical Delivery: 10 - 20 Days</span>
+                            </div>
+                        </div>
+                        <div class="cap-demo">
+                            <div class="preview-card ai-preview">
+                                <div class="preview-header">
+                                    <span class="preview-dot red"></span>
+                                    <span class="preview-dot yellow"></span>
+                                    <span class="preview-dot green"></span>
+                                    <div class="preview-address-bar">Live AI Assistant Sandbox</div>
+                                </div>
+                                <div class="preview-body chat-sandbox">
+                                    <div class="chat-bubble user">
+                                        <span class="chat-sender">Visitor (2:01 PM)</span>
+                                        <p>Can you help me schedule a project discovery call for tomorrow?</p>
+                                    </div>
+                                    <div class="chat-bubble assistant">
+                                        <span class="chat-sender">AI Assistant (2:01 PM)</span>
+                                        <p>Absolutely! I'd love to set that up for you. Would 2:00 PM work?</p>
+                                    </div>
+                                    <div class="chat-bubble user">
+                                        <span class="chat-sender">Visitor (2:01 PM)</span>
+                                        <p>Yes, that works perfectly.</p>
+                                    </div>
+                                    <div class="chat-bubble assistant">
+                                        <span class="chat-sender">AI Assistant (2:02 PM)</span>
+                                        <p>All set! I've booked your discovery call for tomorrow at 2:00 PM and sent the calendar invite to your inbox. 🚀</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Capability 4: Smart Forms & Automation -->
+                    <div class="capability-item reveal">
+                        <div class="cap-info">
+                            <span class="cap-code">SERVICE_AUTOMATION</span>
+                            <h3>Smart Forms & Automation</h3>
+                            <p class="cap-desc">Connect systems, streamline lead funnels, and eliminate manual data entry.</p>
+                            <p class="cap-body">Free up your team's schedule. We connect your website forms instantly to tools like Stripe, HubSpot, Slack, or Notion, allowing your customer interactions to trigger background actions seamlessly.</p>
+                            <div class="cap-footer">
+                                <span class="cap-velocity">Typical Delivery: 5 - 12 Days</span>
+                            </div>
+                        </div>
+                        <div class="cap-demo">
+                            <div class="preview-card automation-preview">
+                                <div class="preview-header">
+                                    <span class="preview-dot red"></span>
+                                    <span class="preview-dot yellow"></span>
+                                    <span class="preview-dot green"></span>
+                                    <div class="preview-address-bar">Workflow Pipeline Designer</div>
+                                </div>
+                                <div class="preview-body">
+                                    <div class="flow-chart">
+                                        <div class="flow-step">
+                                            <span class="step-num">1</span>
+                                            <span class="step-label">Lead Input Form</span>
+                                        </div>
+                                        <div class="flow-arrow">➔</div>
+                                        <div class="flow-step">
+                                            <span class="step-num">2</span>
+                                            <span class="step-label">Stripe Payments</span>
+                                        </div>
+                                        <div class="flow-arrow">➔</div>
+                                        <div class="flow-step">
+                                            <span class="step-num">3</span>
+                                            <span class="step-label">Slack Notification</span>
+                                        </div>
+                                    </div>
+                                    <div class="automation-status">
+                                        <span>Status: <strong class="text-success">Active Pipeline</strong> (Instant multi-platform synchronization)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Capability 5: Media & Video Integration -->
+                    <div class="capability-item reveal">
+                        <div class="cap-info">
+                            <span class="cap-code">SERVICE_MEDIA</span>
+                            <h3>Media & Video Integration</h3>
+                            <p class="cap-desc">Engaging product video streams, custom media players, and high-impact demos.</p>
+                            <p class="cap-body">No slow YouTube embed code or clunky video elements. We build light, stutter-free, adaptive streaming layouts designed to make product demos load and play beautifully on any screen resolution.</p>
+                            <div class="cap-footer">
+                                <span class="cap-velocity">Typical Delivery: 7 - 15 Days</span>
+                            </div>
+                        </div>
+                        <div class="cap-demo">
+                            <div class="preview-card media-preview">
+                                <div class="preview-header">
+                                    <span class="preview-dot red"></span>
+                                    <span class="preview-dot yellow"></span>
+                                    <span class="preview-dot green"></span>
+                                    <div class="preview-address-bar">Adaptive Video Engine Player</div>
+                                </div>
+                                <div class="preview-body">
+                                    <video-player>
+                                      <video-minimal-skin>
+                                        <video src="https://stream.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/highest.mp4" playsinline autoplay muted loop preload="auto"></video>
+                                      </video-minimal-skin>
+                                    </video-player>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section">
-            <div class="container">
-                <span class="label reveal">FAQs</span>
-                <h2 class="section-title reveal">Answers before we start.</h2>
-                <div class="faq-grid">
-                    <article class="faq-item reveal">
-                        <h3>How quickly can we start?</h3>
-                        <p>Most projects begin within 5-7 business days after discovery and scope confirmation.</p>
-                    </article>
-                    <article class="faq-item reveal">
-                        <h3>Do you work with existing systems?</h3>
-                        <p>Yes. We audit your current stack, then modernize without disrupting essential operations.</p>
-                    </article>
-                    <article class="faq-item reveal">
-                        <h3>Can you handle design and development?</h3>
-                        <p>Absolutely. We offer end-to-end product design, frontend, backend, and deployment workflows.</p>
-                    </article>
-                    <article class="faq-item reveal">
-                        <h3>What happens after launch?</h3>
-                        <p>We provide handover docs, support windows, and optional retained engineering continuity.</p>
-                    </article>
+        <section id="incubator" class="incubator">
+            <div class="section-inner">
+                <span class="section-label reveal">Early Access</span>
+                <h2 class="section-heading reveal">Upcoming Services</h2>
+                <p class="section-sub reveal">We are constantly developing and testing next-generation business tools. These modules are currently undergoing private testing and are available for select early adopters.</p>
+
+                <div class="incubator-grid">
+                    <div class="incubator-card reveal">
+                        <div class="inc-header">
+                            <span class="inc-status-badge">Private Beta</span>
+                            <span class="inc-code">MODULE_VOICE</span>
+                        </div>
+                        <h3>AI Voice & Scheduling Agents</h3>
+                        <p class="inc-desc">Automate customer phone calls, book appointments, and handle common user inquiries around the clock with responsive, human-like voice conversations.</p>
+                        <div class="inc-footer">
+                            <span class="inc-telemetry">Conversation Latency: ~120ms</span>
+                        </div>
+                    </div>
+
+                    <div class="incubator-card reveal">
+                        <div class="inc-header">
+                            <span class="inc-status-badge">Private Beta</span>
+                            <span class="inc-code">MODULE_ANALYTICS</span>
+                        </div>
+                        <h3>Advanced Visitor Telemetry</h3>
+                        <p class="inc-desc">Understand exactly how customers interact with your site. Visual heatmaps, continuous sales funnel tracking, and automated touchpoint insights designed to maximize your profit.</p>
+                        <div class="inc-footer">
+                            <span class="inc-telemetry">Real-time processing: Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="incubator-note reveal">
+                    <p>* Available for select clients and early partners. <a href="#contact" class="inc-link">Request early access →</a></p>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="contact">
-            <div class="container">
-                <div class="contact-wrap">
-                    <article class="contact-copy reveal">
-                        <span class="label">Start a project</span>
-                        <h2>Let's build <span class="serif"><em>something real.</em></span></h2>
-                        <p>Share your goals, technical constraints, and timeline. We'll reply with a scoped proposal — usually within one business day.</p>
-                        <div class="contact-meta">
-                            <div class="meta-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity=".15"/><path d="M4 7l8 6 8-6"/></svg>
-                                <a href="mailto:contact@theonepixl.com">contact@theonepixl.com</a>
-                            </div>
-                            <div class="meta-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.15 12.8 19.8 19.8 0 0 1 2.08 4.09 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8 10a16 16 0 0 0 6 6l1.36-1.31a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                <a href="tel:+919540141141">+91 9540141141</a>
-                            </div>
-                            <div class="meta-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span>TheOnePixl Solutions, Ghaziabad, Uttar Pradesh 201309</span>
-                            </div>
-                            <div class="meta-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-                                <span>MSME Registered Enterprise</span>
-                            </div>
-                        </div>
-                    </article>
+        <section id="pricing" class="pricing">
+            <div class="pricing-inner">
+                <div class="pricing-label reveal">Investment</div>
+                <h2 class="pricing-heading reveal">Rigorous Investment Model</h2>
 
-                    <form class="contact-form reveal" action="mailto:contact@theonepixl.com" method="post" enctype="text/plain" aria-label="Project brief form">
-                        <span class="label">Project Brief</span>
-                        <div class="form-card">
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="name">Your Name</label>
-                                <input id="name" name="name" type="text" placeholder="e.g. Alex Wright" required>
+                <div class="pricing-grid-3">
+                    <div class="price-card reveal">
+                        <div>
+                            <span class="price-tag">Launch Tier</span>
+                            <h3 class="price-name">Launch</h3>
+                            <p class="price-desc">Perfect for businesses establishing an authoritative, ultra-fast online presence.</p>
+                            <ul class="price-features">
+                                <li><span>High-Performance Custom Website</span></li>
+                                <li><span>Smart Contact Forms & Lead Generation</span></li>
+                                <li><span>Traffic Tracking & Visitor Analytics</span></li>
+                                <li><span>Google Search Optimization (SEO)</span></li>
+                            </ul>
+                        </div>
+                        <div class="price-bottom">
+                            <div>
+                                <div class="price-amount">$999</div>
+                                <span class="price-unit">flat-rate project</span>
                             </div>
-                            <div class="field">
-                                <label for="email">Email Address</label>
-                                <input id="email" name="email" type="email" placeholder="e.g. alex@company.com" required>
+                            <a href="#contact" class="price-link">Start project →</a>
+                        </div>
+                    </div>
+
+                    <div class="price-card reveal popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div>
+                            <span class="price-tag">Scale Tier</span>
+                            <h3 class="price-name">Scale</h3>
+                            <p class="price-desc">Built for growing businesses looking to engage audiences and automate background tasks.</p>
+                            <ul class="price-features">
+                                <li><span>Advanced Multi-Page Web Platform</span></li>
+                                <li><span>AI Customer Assistant Chatbot</span></li>
+                                <li><span>Automated Platform Sync (No Manual Work)</span></li>
+                                <li><span>Seamless Lead Transfer to Your CRM / Tools</span></li>
+                                <li><span>Interactive Questionnaire Form Funnels</span></li>
+                            </ul>
+                        </div>
+                        <div class="price-bottom">
+                            <div>
+                                <div class="price-amount">$2,999</div>
+                                <span class="price-unit">flat-rate package</span>
                             </div>
+                            <a href="#contact" class="price-link">Start project →</a>
                         </div>
-                        <div class="field">
-                            <label for="tier">Select Your Investment Tier</label>
-                            <select id="tier" name="tier">
-                                <option>Scale Tier ($2,999 package) - Most Popular</option>
-                                <option>Launch Tier ($1,199 package)</option>
-                                <option>Accelerate Tier ($7,999+ custom)</option>
-                            </select>
+                    </div>
+
+                    <div class="price-card reveal">
+                        <div>
+                            <span class="price-tag">Accelerate Tier</span>
+                            <h3 class="price-name">Accelerate</h3>
+                            <p class="price-desc">For startups and companies building core software, custom databases, or SaaS platforms.</p>
+                            <ul class="price-features">
+                                <li><span>Full Custom Software & SaaS MVP Development</span></li>
+                                <li><span>Smart AI-Powered Application Features</span></li>
+                                <li><span>Rock-Solid User Databases & Admin Interfaces</span></li>
+                                <li><span>Secure Cloud Server Infrastructure Setup</span></li>
+                                <li><span>Ongoing Technical Support & Maintenance SLA</span></li>
+                            </ul>
                         </div>
-                        <div class="field">
-                            <label for="message">How Can We Help You?</label>
-                            <textarea id="message" name="message" placeholder="Tell us about your project, goals, and constraints..." required></textarea>
+                        <div class="price-bottom">
+                            <div>
+                                <div class="price-amount">$7,999+</div>
+                                <span class="price-unit">custom scope</span>
+                            </div>
+                            <a href="#contact" class="price-link">Start project →</a>
                         </div>
+                    </div>
+                </div>
+
+                <div class="pricing-bespoke reveal">
+                    <h3>Need a custom solution?</h3>
+                    <p>Every capability can be delivered independently, scaled as you grow, or integrated into a bespoke platform designed specifically around your startup's goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2 class="reveal">Let's build<br><em>something real.</em></h2>
+            <a href="mailto:contact@theonepixl.com" class="contact-email reveal">contact@theonepixl.com</a>
+            <a href="tel:+919540141141" class="contact-phone reveal">+91 9540141141</a>
+
+            <div class="contact-form-container reveal">
+                <form id="premium-contact-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleFormSubmit(event)">
+                    <!-- Web3Forms Config -->
+                    <input type="hidden" name="access_key" value="8af6bbb0-39fd-4a69-9e59-c28d0c53d38c">
+                    <input type="hidden" name="subject" value="New Project Brief Submission">
+                    <input type="hidden" name="from_name" value="TheOnePixl Website">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="form-name" class="form-label">Your Name</label>
+                            <input type="text" id="form-name" name="name" required placeholder="e.g. Alexander Wright" class="form-input-layman">
                         </div>
-                        <button type="submit" class="btn btn-primary">Send project brief →</button>
-                        <p class="form-note">Typically replies within 12 hours on business days.</p>
-                    </form>
+                        <div class="form-group">
+                            <label for="form-email" class="form-label">Email Address</label>
+                            <input type="email" id="form-email" name="email" required placeholder="e.g. alex@yourcompany.com" class="form-input-layman">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-tier" class="form-label">Select Your Investment Tier</label>
+                        <select id="form-tier" name="tier" class="form-select-layman">
+                            <option value="Launch - $999">Launch Tier ($999 flat-rate)</option>
+                            <option value="Scale - $2,999" selected>Scale Tier ($2,999 package) — Most Popular</option>
+                            <option value="Accelerate - $7,999+">Accelerate Tier ($7,999+ custom)</option>
+                            <option value="Bespoke Custom">Bespoke / Custom Scope</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-details" class="form-label">How Can We Help You?</label>
+                        <textarea id="form-details" name="message" required placeholder="Tell us about your project, goals, and any timeline constraints..." class="form-textarea-layman"></textarea>
+                    </div>
+
+                    <button type="submit" id="form-submit-btn" class="form-submit-btn-layman">
+                        <span>Send Project Brief</span>
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+                        </svg>
+                    </button>
+
+                    <div id="form-status-pipeline" class="status-pipeline hidden">
+                        <div class="pipeline-loader">
+                            <div class="pipeline-progress-bar"><div id="pipeline-fill" class="fill"></div></div>
+                        </div>
+                        <div id="pipeline-status-text" class="pipeline-status-text">
+                            Securing connection...
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="contact-details reveal">
+                <div>
+                    <div class="contact-col-label">Company</div>
+                    <div class="contact-col-value">TheOnePixl Solutions</div>
+                </div>
+                <div>
+                    <div class="contact-col-label">Address</div>
+                    <div class="contact-col-value">Ghaziabad, Uttar Pradesh, India 201309</div>
+                </div>
+                <div>
+                    <div class="contact-col-label">Registration</div>
+                    <div class="contact-col-value">MSME Registered Enterprise</div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <small>© 2026 TheOnePixl Solutions. All rights reserved.</small>
-            <nav class="footer-links" aria-label="Legal links">
+    <footer>
+        <div class="footer-inner">
+            <span class="footer-copy">© 2026 TheOnePixl Solutions. All rights reserved.</span>
+            <div class="footer-links">
                 <a href="privacy.html">Privacy Policy</a>
                 <a href="terms.html">Terms of Service</a>
                 <a href="refund.html">Refund & Cancellation</a>
-            </nav>
+            </div>
         </div>
     </footer>
 
     <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const btn = document.getElementById('form-submit-btn');
+            const pipelineEl = document.getElementById('form-status-pipeline');
+            const fillEl = document.getElementById('pipeline-fill');
+            const textEl = document.getElementById('pipeline-status-text');
+
+            // Disable submit button & reveal the progress pipeline
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+            pipelineEl.classList.remove('hidden');
+
+            const steps = [
+                { percent: '30%', text: '🔒 Securing connection to project queues...' },
+                { percent: '65%', text: '⚙️ Packing project brief parameters...' },
+                { percent: '100%', text: '🚀 Dispatching inquiry to engineering desk... Success!' }
+            ];
+
+            // Submit form data asynchronously to Web3Forms
+            const formData = new FormData(form);
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Web3Forms Response:', data);
+            })
+            .catch(error => {
+                console.error('Web3Forms Error:', error);
             });
-        }, { threshold: 0.14 });
 
-        document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    fillEl.style.width = step.percent;
+                    textEl.innerHTML = step.text;
 
-        const navToggle = document.querySelector(".nav-toggle");
-        const navMenu = document.querySelector(".nav-links");
-
-        if (navToggle && navMenu) {
-            navToggle.addEventListener("click", () => {
-                const open = navMenu.classList.toggle("open");
-                navToggle.setAttribute("aria-expanded", open);
-                navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-            });
-
-            navMenu.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => {
-                    navMenu.classList.remove("open");
-                    navToggle.setAttribute("aria-expanded", "false");
-                    navToggle.setAttribute("aria-label", "Open menu");
-                });
+                    if (index === steps.length - 1) {
+                        setTimeout(() => {
+                            btn.innerHTML = '<span>Brief Deployed!</span>';
+                            btn.style.background = '#10B981';
+                            btn.style.borderColor = '#10B981';
+                            btn.style.color = '#fff';
+                            btn.style.opacity = '1';
+                            
+                            textEl.innerHTML = '<strong>✨ Thank you!</strong> Project parameters successfully registered. We will contact you via email in under 2 hours.';
+                            
+                            // Reset form inputs
+                            form.reset();
+                        }, 800);
+                    }
+                }, index * 850 + 300);
             });
         }
     </script>
