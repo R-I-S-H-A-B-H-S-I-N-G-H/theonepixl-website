@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Gym247 Digital QR Check-In System",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "description": "Paperless gym attendance system using QR code posters and instant mobile check-ins.",
+      "offers": {
+        "@type": "Offer",
+        "price": "1",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gym247.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://gym247.in/#features" },
+        { "@type": "ListItem", "position": 3, "name": "QR Check-In", "item": "https://gym247.in/features/digital-qr-check-in" }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Digital Gym QR Check-In App & Attendance Software — Gym247"
+  description="Replace paper registers with the fast Gym247 gym check-in app. Contactless QR check-ins on any smartphone with zero member app download required."
+  ogTitle="Digital Gym QR Check-In App & Attendance Software — Gym247"
+  ogDescription="Replace paper registers with contactless QR check-ins. Fast gym check-in app running directly in mobile browsers."
+  canonicalUrl="https://gym247.in/features/digital-qr-check-in"
+  jsonLd={jsonLd}
+>
+  <main>
+    <section class="max-w-5xl mx-auto px-4 pt-12 pb-10 sm:pt-16 sm:pb-12 text-center">
+      <span class="inline-block bg-orange-50 text-brand font-semibold text-xs px-3 py-1.5 rounded-full border border-orange-100 mb-4">
+        Paperless Check-In System
+      </span>
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
+        Digital Gym <span class="text-brand">QR Check-In Software</span>
+      </h1>
+      <p class="mt-4 sm:mt-6 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Ditch bulky fingerprint scanners and messy paper registers. Hang a QR poster at your front desk, and let members check in using their phone camera in under 3 seconds.
+      </p>
+      <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://app.gym247.in/login" class="w-full sm:w-auto bg-brand hover:bg-orange-600 text-white font-bold px-8 py-3.5 rounded-xl text-base sm:text-lg shadow-lg shadow-orange-500/20 transition-all">
+          Try Digital Check-In for ₹1
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12 sm:py-16 border-t border-gray-100">
+      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">📱</div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">Zero App Download</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Members scan the QR code and check in via browser. No app store downloads or logins required.</p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">⏱️</div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">Real-Time Log Dashboard</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Watch check-in logs appear instantly on your phone or laptop. See peak workout hours effortlessly.</p>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <div class="w-12 h-12 bg-orange-100 text-brand rounded-xl flex items-center justify-center font-bold text-xl mb-4">📄</div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">Printable QR Poster Generator</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Generate and print your gym's custom check-in poster directly from the Gym247 admin panel.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

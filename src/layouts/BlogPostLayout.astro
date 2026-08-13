@@ -1,0 +1,89 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  ogImage?: string;
+  slug: string;
+}
+
+const { title, description, pubDate, updatedDate, ogImage, slug } = Astro.props;
+
+const canonicalUrl = `https://gym247.in/blog/posts/${slug}`;
+const formattedPubDate = pubDate.toISOString().split('T')[0];
+const formattedPubDateReadable = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "image": ogImage || "https://gym247.in/assets/og-image.png",
+  "datePublished": formattedPubDate,
+  "dateModified": updatedDate ? updatedDate.toISOString().split('T')[0] : formattedPubDate,
+  "author": {
+    "@type": "Organization",
+    "name": "Gym247",
+    "url": "https://gym247.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Gym247",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://gym247.in/assets/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonicalUrl
+  }
+};
+---
+
+<BaseLayout
+  title={`${title} | Gym247 Blog`}
+  description={description}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="article"
+  ogImage={ogImage}
+  canonicalUrl={canonicalUrl}
+  publishedTime={formattedPubDate}
+  modifiedTime={updatedDate ? updatedDate.toISOString().split('T')[0] : formattedPubDate}
+  jsonLd={articleJsonLd}
+>
+  <main class="max-w-4xl mx-auto px-4 py-12 md:py-16">
+    <div class="mb-8">
+      <a href="/blog/" class="text-sm font-semibold text-brand hover:underline inline-flex items-center gap-1">
+        ← Back to Blog
+      </a>
+    </div>
+
+    <header class="mb-10 space-y-4">
+      <time datetime={formattedPubDate} class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        Published {formattedPubDateReadable}
+      </time>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight text-gray-900">
+        {title}
+      </h1>
+      <p class="text-lg text-gray-600 leading-relaxed max-w-3xl">
+        {description}
+      </p>
+    </header>
+
+    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-gray-900 [&_h2]:pt-6 [&_h2]:pb-2 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-gray-900 [&_h3]:pt-4 [&_h3]:pb-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:text-base [&_a]:text-brand [&_a]:font-medium [&_a]:underline">
+      <slot />
+    </div>
+  </main>
+
+  <CTA />
+</BaseLayout>

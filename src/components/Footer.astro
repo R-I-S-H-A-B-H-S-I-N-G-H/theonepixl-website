@@ -1,0 +1,23 @@
+---
+const isHome = Astro.url.pathname === '/';
+const navPrefix = isHome ? '' : '/';
+---
+
+<!-- FOOTER -->
+<footer class="border-t border-gray-100 py-12">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-0 font-black tracking-tight">
+      <span class="text-brand">GYM</span><span class="text-dark">247</span>
+    </div>
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-500">
+      <a href={`${navPrefix}#features`} class="hover:text-dark transition-colors">Features</a>
+      <a href={`${navPrefix}#pricing`} class="hover:text-dark transition-colors">Pricing</a>
+      <a href={`${navPrefix}#faq`} class="hover:text-dark transition-colors">FAQ</a>
+      <a href="/blog/" class="hover:text-dark transition-colors">Blog</a>
+      <a href="/blog/posts/setup-digital-check-in" class="hover:text-dark transition-colors">Set Up Digital Check-Ins</a>
+      <a href="https://app.gym247.in/login" class="hover:text-dark transition-colors">Get Started</a>
+      <a href="https://wa.me/918447106922?text=Hi%20Gym247%21%20I%20want%20to%20know%20more%20about%20the%20early%20bird%20offer." target="_blank" rel="noopener" class="hover:text-dark transition-colors">Chat on WhatsApp</a>
+    </div>
+    <p class="text-xs text-gray-400">Built for gym owners, by gym owners.</p>
+  </div>
+</footer>

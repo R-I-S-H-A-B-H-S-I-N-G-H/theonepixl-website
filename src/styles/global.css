@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-brand: #FF4500;
+  --color-dark: #0a0a0a;
+  --color-light: #fafafa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #FF4500;
+  color: #fff;
+}

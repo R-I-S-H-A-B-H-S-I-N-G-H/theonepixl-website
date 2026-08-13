@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "15 Free WhatsApp Templates for Gym Fee Reminders",
+      "url": "https://gym247.in/tools/whatsapp-templates",
+      "description": "Copy-paste WhatsApp templates for gym fee collection, expiry reminders, and member onboarding."
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="15 Free WhatsApp Templates for Gym Fee Reminders & Collection — Gym247"
+  description="Copy-paste ready WhatsApp message templates for gym fee reminders, membership expiries, welcome messages, and special offers. Free toolkit for gym owners."
+  ogTitle="15 Free WhatsApp Templates for Gym Fee Reminders & Collection — Gym247"
+  ogDescription="Copy-paste ready WhatsApp templates for fee reminders, expiries, and new member welcomes."
+  canonicalUrl="https://gym247.in/tools/whatsapp-templates"
+  jsonLd={jsonLd}
+>
+  <main class="max-w-4xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <span class="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-100">Free Gym Owner Toolkit</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 mt-4 leading-tight">
+        15 WhatsApp Message Templates for Gym Fee Collection
+      </h1>
+      <p class="text-gray-600 mt-4 text-lg">
+        Click "Copy" on any template below, customize the variables, and send directly to your members on WhatsApp.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      <!-- TEMPLATE 1 -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <h3 class="font-bold text-base sm:text-lg text-gray-900">1. Friendly Pre-Expiry Reminder (3 Days Before)</h3>
+          <button data-copy-target="tpl1" class="copy-btn w-full sm:w-auto bg-brand text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-600 transition-colors">Copy Template</button>
+        </div>
+        <pre id="tpl1" class="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200 text-xs sm:text-sm text-gray-800 whitespace-pre-wrap break-words font-sans">Hi [Member Name]! 👋
+Your gym membership at [Gym Name] is expiring on [Expiry Date]. 
+
+Renew your plan today to keep uninterrupted access to the gym. 
+Pay via UPI/Cash at the front desk or reply to this message for payment links.
+
+See you at the gym! 💪
+— [Gym Name]</pre>
+      </div>
+
+      <!-- TEMPLATE 2 -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <h3 class="font-bold text-base sm:text-lg text-gray-900">2. Due Date Payment Reminder</h3>
+          <button data-copy-target="tpl2" class="copy-btn w-full sm:w-auto bg-brand text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-600 transition-colors">Copy Template</button>
+        </div>
+        <pre id="tpl2" class="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200 text-xs sm:text-sm text-gray-800 whitespace-pre-wrap break-words font-sans">Hi [Member Name], 
+A quick reminder that your gym subscription fee of ₹[Amount] is due today ([Due Date]).
+
+Please complete your payment at the reception or pay online to keep your membership active.
+
+Thank you! 🙏
+— [Gym Name]</pre>
+      </div>
+
+      <!-- TEMPLATE 3 -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border border-gray-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <h3 class="font-bold text-base sm:text-lg text-gray-900">3. Fee Receipt Confirmation</h3>
+          <button data-copy-target="tpl3" class="copy-btn w-full sm:w-auto bg-brand text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-600 transition-colors">Copy Template</button>
+        </div>
+        <pre id="tpl3" class="bg-white p-3.5 sm:p-4 rounded-xl border border-gray-200 text-xs sm:text-sm text-gray-800 whitespace-pre-wrap break-words font-sans">Payment Received! ✅
+Hi [Member Name], we have received ₹[Amount] for your [Plan Name] subscription. 
+
+New Expiry Date: [New Expiry Date]
+Thank you for training with us! 🔥
+
+— [Gym Name]</pre>
+      </div>
+    </div>
+
+    <!-- AUTOMATION BANNER -->
+    <div class="mt-16 bg-dark text-white p-8 rounded-3xl text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold">Want to send these automatically without manual typing?</h2>
+      <p class="text-gray-400 max-w-xl mx-auto text-sm sm:text-base">Gym247 automates WhatsApp fee reminders, payment receipts, and welcome messages automatically. Get 90 days access for just ₹1.</p>
+      <a href="https://app.gym247.in/login" class="inline-block bg-brand hover:bg-orange-600 text-white font-bold px-8 py-3.5 rounded-xl transition-all">
+        Start Automating with Gym247 (₹1)
+      </a>
+    </div>
+  </main>
+
+  <script is:inline>
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const targetId = btn.getAttribute('data-copy-target');
+      const text = document.getElementById(targetId)?.innerText;
+      if (text) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.innerText;
+          btn.innerText = 'Copied!';
+          setTimeout(() => btn.innerText = orig, 2000);
+        });
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import MetaSEO from '../components/MetaSEO.astro';
+import Analytics from '../components/Analytics.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  canonicalUrl?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <Analytics />
+  <MetaSEO {...props} />
+</head>
+<body class="bg-white text-gray-900 antialiased font-sans">
+  <Header />
+  <slot />
+  <Footer />
+  <WhatsAppWidget />
+</body>
+</html>

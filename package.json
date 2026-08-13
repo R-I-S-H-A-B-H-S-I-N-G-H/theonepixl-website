@@ -1,0 +1,24 @@
+{
+  "name": "theonepixl-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "bugs": {
+    "url": "https://github.com/R-I-S-H-A-B-H-S-I-N-G-H/theonepixl-website/issues"
+  },
+  "homepage": "https://github.com/R-I-S-H-A-B-H-S-I-N-G-H/theonepixl-website#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.1",
+    "tailwindcss": "^4.3.3"
+  }
+}

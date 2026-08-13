@@ -1,0 +1,576 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gym247.in/#organization",
+      "name": "Gym247",
+      "url": "https://gym247.in",
+      "logo": "https://gym247.in/assets/logo.png",
+      "description": "Smart gym management software for tracking members, check-ins, and revenue.",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+918447106922",
+          "url": "https://wa.me/918447106922"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gym247.in/#website",
+      "url": "https://gym247.in",
+      "name": "Gym247",
+      "publisher": { "@id": "https://gym247.in/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://gym247.in/#software",
+      "name": "Gym247",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "description": "Gym management software with digital check-ins, subscription tracking, and revenue analytics.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR",
+          "description": "Free Forever plan: Up to 75 subscribers, 5 plan templates, QR check-ins",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "price": "1",
+          "priceCurrency": "INR",
+          "priceValidUntil": "2026-11-11",
+          "description": "Pro plan early bird offer: ₹1 for 90 days (Up to 200 subscribers, 25 plan templates, 5 staff accounts)",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "price": "499",
+          "priceCurrency": "INR",
+          "description": "Basic plan: ₹499 for 30 days",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "price": "1799",
+          "priceCurrency": "INR",
+          "description": "Business plan: ₹1799 for 30 days",
+          "availability": "https://schema.org/InStock"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Gym247 free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Gym247 offers a Free Forever plan for up to 75 subscribers, 5 plan templates, and digital QR check-ins. You can also try our Early Bird offer (₹1 for 90 days) for higher limits, staff accounts, and WhatsApp reminders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do members check in using Gym247?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each gym gets a unique check-in link. Members open the link on their phone, enter their first name and member number, and tap Check In. No app install needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I manage multiple gym locations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can create and manage unlimited gym locations from a single Gym247 account. Switch between gyms with one tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my gym data secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Gym247 uses JWT-based authentication. Each gym's data is completely isolated. Nobody can access your data without your credentials."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do my members need to install an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Members check in through a simple web link — no app store downloads, no accounts, no passwords. Just a name and number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to set up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under two minutes. Enter your gym name, choose a currency, create a subscription plan, and you are ready to add members and start checking them in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the early bird offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The full Gym247 for ₹1 for 90 days. Includes 200 subscribers, 10 plan templates, 5 staff, WhatsApp reminders, and onboarding notifications. Limited-time launch price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I get with the Basic plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "₹499 for 30 days. Includes up to 110 subscribers, 10 plan templates, 2 staff, WhatsApp expiry reminders, and renewal notifications for members."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does gym management software cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gym247 starts at ₹1 for 90 days with the early bird offer, then ₹499 for 30 days on the Basic plan. No setup fees, no hidden charges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Sign up and you get the early bird offer — the full product for ₹1 for 90 days. No credit card required to start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to download gym software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Gym247 runs entirely in your browser — no downloads, no installations. Open it on any phone or computer, and you can optionally install it to your home screen like an app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Gym247 work for fitness and yoga studios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Gym247 works for gyms, fitness studios, yoga studios, and cross-training boxes. Any business with members and subscriptions can use digital check-ins, attendance tracking, and billing."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Gym247 — Free Gym Management Software for Gym Owners in India"
+  description="Free gym management software with digital QR check-ins, subscription tracking, and WhatsApp reminders for gyms across India. Start Free Forever for up to 75 members."
+  ogTitle="Gym247 — Free Gym Management Software for Gym Owners in India"
+  ogDescription="Replace paper registers with digital check-ins. Track subscriptions, manage members, and send WhatsApp reminders. Start Free Forever for up to 75 members."
+  canonicalUrl="https://gym247.in/"
+  jsonLd={jsonLd}
+>
+  <main>
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
+      <div class="max-w-3xl mx-auto space-y-6 sm:space-y-8">
+        <a href="#pricing" class="inline-flex items-center gap-2 bg-brand/10 text-brand rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold hover:bg-brand/15 transition-colors">
+          🎁 Free Forever Plan • ⚡ Pro Trial ₹1 for 90 days
+        </a>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+          Gym management software<br class="sm:hidden"> that runs from your pocket
+        </h1>
+        <p class="text-base sm:text-xl text-gray-500 max-w-xl mx-auto leading-relaxed">
+          Replace paper registers with digital check-ins and WhatsApp reminders. Start Free Forever for up to 75 members, or upgrade to Pro for ₹1.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a href="https://app.gym247.in/login" class="w-full sm:w-auto bg-brand hover:bg-brand/90 text-white font-bold px-8 py-3.5 rounded-2xl text-base sm:text-lg transition-all shadow-lg shadow-brand/25 hover:shadow-brand/40">
+            Start Free Today →
+          </a>
+          <a href="#pricing" class="w-full sm:w-auto text-gray-600 hover:text-dark font-semibold px-6 py-3.5 rounded-2xl transition-colors text-base sm:text-lg">
+            View Plans & Pricing
+          </a>
+        </div>
+        <p class="text-xs text-gray-400 font-medium pt-1">🎁 Free Forever plan available • ⚡ Pro Trial ₹1 for 90 days</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 pb-24 md:pb-32 scroll-mt-20">
+      <div class="text-center mb-12 sm:mb-16 space-y-3 sm:space-y-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Simple, honest gym software pricing</h2>
+        <p class="text-gray-500 text-sm sm:text-base max-w-xl mx-auto">Free tier available. Early bird: ₹1 for 90 days. Paid plans from ₹499/month. Cancel anytime.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+        <div class="rounded-3xl border border-gray-100 bg-white p-6 sm:p-8 flex flex-col shadow-sm">
+          <h3 class="text-lg font-bold mb-6">Free Forever</h3>
+          <div class="flex items-baseline gap-2 mb-8 flex-wrap">
+            <span class="text-5xl font-extrabold tracking-tight">₹0</span>
+            <span class="text-gray-400">free forever</span>
+          </div>
+          <ul class="space-y-3 text-sm mb-8 flex-1">
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Up to 75 subscribers</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">5 plan templates</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Digital QR check-ins</strong></span></li>
+            <li class="flex items-start gap-3 text-gray-400"><svg class="size-5 text-gray-300 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg><span>No staff accounts</span></li>
+            <li class="flex items-start gap-3 text-gray-400"><svg class="size-5 text-gray-300 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg><span>No WhatsApp reminders</span></li>
+          </ul>
+          <a href="https://app.gym247.in/login" class="block text-center bg-dark hover:bg-gray-800 text-white font-bold px-5 py-3.5 rounded-2xl transition-all text-sm">
+            Get Started Free →
+          </a>
+        </div>
+
+        <div class="relative rounded-3xl bg-dark text-white p-6 sm:p-8 md:p-10 flex flex-col shadow-2xl shadow-dark/20">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand text-white text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap shadow-md flex items-center gap-1.5">
+            <span>🔥 EARLY BIRD OFFER</span>
+            <span>•</span>
+            <span class="text-orange-200">FIRST 100 GYMS ONLY</span>
+          </div>
+          <h3 class="text-lg font-bold mb-6">Pro</h3>
+          <div class="flex items-baseline gap-2 mb-8 flex-wrap">
+            <span class="text-2xl text-gray-500 line-through">₹999</span>
+            <span class="text-5xl font-extrabold tracking-tight text-white">₹1</span>
+            <span class="bg-brand text-white text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">Save ₹998</span>
+            <span class="text-gray-400 w-full mt-1">for 90 days</span>
+          </div>
+          <ul class="space-y-3 text-sm mb-8 flex-1">
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Up to 200 subscribers</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">25 plan templates</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">5 staff members</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">WhatsApp reminders</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Onboarding notifications</strong></span></li>
+          </ul>
+          <a href="https://app.gym247.in/login" class="block text-center bg-brand hover:bg-brand/90 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-lg shadow-brand/25 hover:shadow-brand/40">
+            Claim Offer →
+          </a>
+        </div>
+
+        <div class="rounded-3xl border border-gray-100 bg-white p-6 sm:p-8 flex flex-col shadow-sm">
+          <h3 class="text-lg font-bold mb-6">Basic</h3>
+          <div class="flex items-baseline gap-2 mb-8 flex-wrap">
+            <span class="text-5xl font-extrabold tracking-tight">₹499</span>
+            <span class="text-gray-400">for 30 days</span>
+          </div>
+          <ul class="space-y-3 text-sm mb-8 flex-1">
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Up to 110 subscribers</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">10 plan templates</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">2 staff members</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">WhatsApp expiry reminders</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Plan renewal notifications</strong></span></li>
+          </ul>
+          <a href="https://app.gym247.in/login" class="block text-center bg-dark hover:bg-gray-800 text-white font-bold px-6 py-3.5 rounded-2xl transition-all">
+            Get Started →
+          </a>
+        </div>
+
+        <div class="rounded-3xl border border-gray-100 bg-white p-6 sm:p-8 md:p-10 flex flex-col shadow-sm">
+          <h3 class="text-lg font-bold mb-6">Business</h3>
+          <div class="flex items-baseline gap-2 mb-8 flex-wrap">
+            <span class="text-5xl font-extrabold tracking-tight">₹1799</span>
+            <span class="text-gray-400">for 30 days</span>
+          </div>
+          <ul class="space-y-3 text-sm mb-8 flex-1">
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">500 subscribers</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">50 plan templates</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">10 staff members</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">WhatsApp notifications</strong></span></li>
+            <li class="flex items-start gap-3"><svg class="size-5 text-brand shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Expiry reminders</strong></span></li>
+          </ul>
+          <a href="https://app.gym247.in/login" class="block text-center bg-dark hover:bg-gray-800 text-white font-bold px-6 py-3.5 rounded-2xl transition-all">
+            Get Started →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="bg-gray-50 py-12 sm:py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-8 sm:mb-12">Gyms run on <span class="text-brand">Gym</span><span class="text-dark">247</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-xs">
+            <p class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-brand">100+</p>
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mt-1.5 sm:mt-2">Gyms onboarded</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-xs">
+            <p class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-brand">10,000+</p>
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mt-1.5 sm:mt-2">Members managed</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-xs">
+            <p class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-brand">50,000+</p>
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mt-1.5 sm:mt-2">Check-ins logged</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-12 sm:py-16 md:py-24 scroll-mt-20">
+      <div class="text-center mb-10 sm:mb-16 space-y-3 sm:space-y-4">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Everything you need to manage your gym</h2>
+        <p class="text-gray-500 text-sm sm:text-base max-w-xl mx-auto">No spreadsheets. No paper registers. No guessing who paid this month.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Digital Check-ins</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">Members check in with just their name and number — or scan the QR code at the front desk. No app install, no paper sign-in sheets.</p>
+          </div>
+          <a href="/features/digital-qr-check-in" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">Learn about QR Check-Ins →</a>
+        </div>
+
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Subscription Tracking</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">Create monthly, weekly, or custom subscription plans. Track active members, see who's expiring this week, and never miss a renewal.</p>
+          </div>
+          <a href="/tools/whatsapp-templates" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">Free WhatsApp Templates →</a>
+        </div>
+
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Revenue Dashboard</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">The gym software dashboard shows bar charts, monthly trends, and gym billing summaries in your local currency. Know exactly how your gym is performing.</p>
+          </div>
+          <a href="https://app.gym247.in/login" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">View Live Dashboard →</a>
+        </div>
+
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Staff & Trainer Permissions</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">Create trainer sub-accounts with custom access control so front-desk staff can check members in without accessing owner financial data.</p>
+          </div>
+          <a href="/features/staff-management" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">Staff Access Security →</a>
+        </div>
+
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.893 13.393l-1.135-1.135a2.252 2.252 0 01-.421-.585l-1.08-2.16a.414.414 0 00-.663-.107l-1.743 1.743a2.252 2.252 0 01-.585.421l-2.16 1.08a.414.414 0 00-.107.663l1.743 1.743a2.252 2.252 0 01.421.585l1.08 2.16a.414.414 0 00.663.107l1.743-1.743a2.252 2.252 0 01.585-.421l2.16-1.08a.414.414 0 00.107-.663zM3.5 8.5h.008v.008H3.5V8.5zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">WhatsApp Notifications</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">Automate payment reminders and expiry warnings on WhatsApp so members renew before their access ends.</p>
+          </div>
+          <a href="/features/whatsapp-notifications" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">Explore WhatsApp Alerts →</a>
+        </div>
+
+        <div class="rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white flex flex-col justify-between">
+          <div>
+            <div class="size-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+              <svg class="size-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Works on Any Phone</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">No app store required. Open in your browser, install on your home screen. This gym management app fits perfectly on any device.</p>
+          </div>
+          <a href="https://app.gym247.in/login" class="text-brand font-semibold text-xs hover:underline inline-flex items-center gap-1">Start ₹1 Trial →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="bg-gray-50 py-24 md:py-32 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16 space-y-4">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Get started in under 2 minutes</h2>
+          <p class="text-gray-500 max-w-xl mx-auto">Three steps. No technical skills needed.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div class="text-center space-y-4">
+            <div class="size-14 rounded-2xl bg-brand text-white flex items-center justify-center text-2xl font-extrabold mx-auto">1</div>
+            <h3 class="text-lg font-bold">Create your gym</h3>
+            <p class="text-gray-500 text-sm">Enter your gym name and choose a currency. That's it — your gym is live in seconds.</p>
+          </div>
+          <div class="text-center space-y-4">
+            <div class="size-14 rounded-2xl bg-brand text-white flex items-center justify-center text-2xl font-extrabold mx-auto">2</div>
+            <h3 class="text-lg font-bold">Add plans &amp; members</h3>
+            <p class="text-gray-500 text-sm">Create subscription plans (monthly, weekly, custom). Add members with a name and number.</p>
+          </div>
+          <div class="text-center space-y-4">
+            <div class="size-14 rounded-2xl bg-brand text-white flex items-center justify-center text-2xl font-extrabold mx-auto">3</div>
+            <h3 class="text-lg font-bold">Start checking in</h3>
+            <p class="text-gray-500 text-sm">Share your check-in link. Members enter their name and number. You see analytics in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="max-w-6xl mx-auto px-4 py-24 md:py-32">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Trusted by gym owners</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Join gym owners who switched from paper registers to digital check-ins.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <blockquote class="rounded-2xl border border-gray-100 p-6 bg-white space-y-4">
+          <p class="text-gray-600 text-sm leading-relaxed">"I used to spend 30 minutes every night typing paper check-ins into a spreadsheet. Gym247 cut that to zero. My members love the digital check-in — it actually feels premium."</p>
+          <footer class="flex items-center gap-3">
+            <div class="size-10 rounded-full bg-gray-100 flex items-center justify-center text-sm font-bold text-gray-500">AR</div>
+            <div>
+              <p class="text-sm font-semibold">Anil R.</p>
+              <p class="text-xs text-gray-400">FitZone Gym, Mumbai</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="rounded-2xl border border-gray-100 p-6 bg-white space-y-4">
+          <p class="text-gray-600 text-sm leading-relaxed">"Managing two gym locations used to be chaos. Now I switch between them in one tap. The expiring subscription alerts alone save me at least 5 members a month."</p>
+          <footer class="flex items-center gap-3">
+            <div class="size-10 rounded-full bg-gray-100 flex items-center justify-center text-sm font-bold text-gray-500">PV</div>
+            <div>
+              <p class="text-sm font-semibold">Priya V.</p>
+              <p class="text-xs text-gray-400">IronCore Fitness, Delhi</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="rounded-2xl border border-gray-100 p-6 bg-white space-y-4">
+          <p class="text-gray-600 text-sm leading-relaxed">"I tried three gym management tools before this. All of them needed me to sit at a laptop. Gym247 works perfectly on my phone — I check revenue while I'm on the gym floor."</p>
+          <footer class="flex items-center gap-3">
+            <div class="size-10 rounded-full bg-gray-100 flex items-center justify-center text-sm font-bold text-gray-500">MK</div>
+            <div>
+              <p class="text-sm font-semibold">Mohit K.</p>
+              <p class="text-xs text-gray-400">PowerUp Gym, Bangalore</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-gray-50 py-12 sm:py-16 md:py-20 scroll-mt-20">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center mb-8 sm:mb-10 space-y-2 sm:space-y-3">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Frequently asked questions</h2>
+          <p class="text-gray-500 text-sm sm:text-base">Everything you need to know before getting started.</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Is <span class="text-brand">Gym</span><span class="text-dark">247</span> free to use?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Yes! Gym247 offers a Free Forever plan for up to 75 subscribers, 5 plan templates, and digital QR check-ins (no staff accounts or WhatsApp reminders). For higher subscriber limits and automated WhatsApp alerts, try the Early Bird offer (₹1 for 90 days).</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>How do members check in?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Each gym gets a unique check-in web link. Members open that link on their phone, enter their first name and assigned number, and tap Check In. No app download, no login, no password — just a name and a number. It's faster than signing a paper register.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Can I manage multiple gym locations?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Yes. Create unlimited gym locations from a single account. Switch between gyms with one tap. Each gym has its own members, plans, and analytics — completely separate.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Is my data secure?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Absolutely. Gym247 uses JWT-based authentication. Each gym's data is completely isolated — no one can access your member list or revenue data without your credentials. We never share your data with third parties.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Do members need to install an app?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">No. Members check in through a simple web link — no app store downloads, no accounts to create, no passwords to remember. Just their name and member number. The link works on any phone with a browser.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>How long does setup take?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Under two minutes. Enter your gym name, pick a currency, create a subscription plan, and you're ready to add members. Most gym owners are fully set up and running their first check-in within 5 minutes.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>What is the early bird offer?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">The full Gym247 for ₹1 for 90 days. Includes 200 subscribers, 10 plan templates, 5 staff, WhatsApp reminders, and onboarding notifications. Limited-time launch price.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>What do I get with the Basic plan?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">₹499 for 30 days. Includes up to 110 subscribers, 10 plan templates, 2 staff, WhatsApp expiry reminders, and renewal notifications for members.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>How much does gym management software cost?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Gym247 starts at ₹1 for 90 days with the early bird offer, then ₹499 for 30 days on the Basic plan. No setup fees, no hidden charges.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Is there a free trial?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Yes. Sign up and you get the early bird offer — the full product for ₹1 for 90 days. No credit card required to start.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Do I need to download gym software?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">No. Gym247 runs entirely in your browser — no downloads, no installations. Open it on any phone or computer, and you can optionally install it to your home screen like an app.</div>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-gray-100 group">
+            <summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base list-none">
+              <span>Does <span class="text-brand">Gym</span><span class="text-dark">247</span> work for fitness and yoga studios?</span>
+              <svg class="size-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 text-gray-500 text-xs sm:text-sm leading-relaxed">Yes. Gym247 works for gyms, fitness studios, yoga studios, and cross-training boxes. Any business with members and subscriptions can use digital check-ins, attendance tracking, and billing.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <CTA />
+  </main>
+</BaseLayout>

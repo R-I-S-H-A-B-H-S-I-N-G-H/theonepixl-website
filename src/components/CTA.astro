@@ -1,0 +1,25 @@
+---
+export interface Props {
+  heading?: string;
+  subtext?: string;
+  buttonText?: string;
+  buttonHref?: string;
+}
+
+const {
+  heading = "Ready to ditch the paper register?",
+  subtext = "Early bird: ₹1 for 90 days, ₹499/month after. Setup takes 2 minutes.",
+  buttonText = "Claim Offer →",
+  buttonHref = "https://app.gym247.in/login"
+} = Astro.props;
+---
+
+<section class="max-w-6xl mx-auto px-4 py-24 md:py-32">
+  <div class="max-w-2xl mx-auto text-center bg-dark rounded-3xl p-10 md:p-16 space-y-6">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">{heading}</h2>
+    <p class="text-gray-400 max-w-md mx-auto leading-relaxed">{subtext}</p>
+    <a href={buttonHref} class="inline-block bg-brand hover:bg-brand/90 text-white font-bold px-8 py-3.5 rounded-2xl text-lg transition-all shadow-lg shadow-brand/25 hover:shadow-brand/40">
+      {buttonText}
+    </a>
+  </div>
+</section>

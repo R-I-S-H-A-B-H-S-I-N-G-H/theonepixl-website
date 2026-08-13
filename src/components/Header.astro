@@ -1,0 +1,38 @@
+---
+const isHome = Astro.url.pathname === '/';
+const navPrefix = isHome ? '' : '/';
+---
+
+<!-- TOP ANNOUNCEMENT BANNER -->
+<aside class="bg-yellow-400 text-gray-950 text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-4 text-center border-b border-yellow-500/20 font-medium">
+  <a href={`${navPrefix}#pricing`} class="inline-flex items-center justify-center gap-1.5 group transition-colors">
+    <!-- MOBILE ONLY (Slim 1-Liner) -->
+    <span class="sm:hidden text-gray-900">
+      ⚡ <strong class="font-bold">Pro Offer:</strong> WhatsApp Alerts for ₹1 for 90 days 
+      <span class="font-bold underline ml-1 text-gray-950">Claim &rarr;</span>
+    </span>
+
+    <!-- DESKTOP ONLY (Full Details with Black Badge) -->
+    <span class="hidden sm:inline-flex items-center gap-2">
+      <span class="bg-black text-yellow-400 font-black text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full shrink-0">LIMITED SLOTS</span>
+      <span class="text-gray-900">Get <strong class="font-bold text-black">WhatsApp Reminders & Pro Features</strong> for ₹1 for 90 days</span>
+      <span class="font-black text-black group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 ml-1 underline">Claim ₹1 Offer &rarr;</span>
+    </span>
+  </a>
+</aside>
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-0 text-xl font-black tracking-tight">
+      <span class="text-brand">GYM</span><span class="text-dark">247</span>
+    </a>
+    <div class="flex items-center gap-4 text-sm font-medium">
+      <a href={`${navPrefix}#features`} class="hidden sm:inline-block text-gray-600 hover:text-dark transition-colors">Features</a>
+      <a href={`${navPrefix}#pricing`} class="hidden sm:inline-block text-gray-600 hover:text-dark transition-colors">Pricing</a>
+      <a href={`${navPrefix}#faq`} class="hidden sm:inline-block text-gray-600 hover:text-dark transition-colors">FAQ</a>
+      <a href="/blog/" class="text-gray-600 hover:text-dark transition-colors">Blog</a>
+      <a href="https://app.gym247.in/login" class="bg-dark text-white px-5 py-2 rounded-xl hover:bg-gray-800 transition-colors font-semibold">Start Free</a>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Gym247"
+  description="The page you're looking for doesn't exist. Head back to the Gym247 homepage or check out the blog."
+>
+  <main>
+    <section class="max-w-6xl mx-auto px-4 pt-20 pb-24 md:pt-28 md:pb-32 text-center">
+      <div class="max-w-xl mx-auto space-y-6">
+        <p class="text-brand text-7xl sm:text-8xl font-extrabold tracking-tight">404</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">This page took a rest day</h1>
+        <p class="text-lg text-gray-500 leading-relaxed">The page you're looking for doesn't exist or has moved. Head back to the homepage, or read the latest guides on the blog.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a href="/" class="w-full sm:w-auto bg-brand hover:bg-brand/90 text-white font-bold px-8 py-3.5 rounded-2xl text-lg transition-all shadow-lg shadow-brand/25 hover:shadow-brand/40">
+            Back to Home
+          </a>
+          <a href="/blog/" class="w-full sm:w-auto text-gray-600 hover:text-dark font-semibold px-6 py-3.5 rounded-2xl transition-colors">
+            Visit the Blog →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

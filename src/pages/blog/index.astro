@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTA from '../../components/CTA.astro';
+
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://gym247.in/blog/#blog",
+      "name": "Gym247 Blog",
+      "description": "Practical guides for gym owners on digital check-ins, subscription management, member retention, and growing your fitness business.",
+      "url": "https://gym247.in/blog/",
+      "publisher": { "@id": "https://gym247.in/#organization" },
+      "blogPost": sortedPosts.map(post => ({
+        "@type": "BlogPosting",
+        "headline": post.data.title,
+        "url": `https://gym247.in/blog/posts/${post.id}`,
+        "datePublished": post.data.pubDate.toISOString().split('T')[0],
+        "dateModified": post.data.updatedDate ? post.data.updatedDate.toISOString().split('T')[0] : post.data.pubDate.toISOString().split('T')[0],
+        "author": { "@type": "Person", "name": "Gym247 Team" },
+        "description": post.data.description,
+        "image": post.data.ogImage || "https://gym247.in/assets/og-image.png"
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gym247.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gym247.in/blog/" }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Gym247 Blog — Tips & Guides for Gym Owners"
+  description="Practical guides for gym owners on digital check-ins, subscription management, member retention, and growing your fitness business."
+  ogTitle="Gym247 Blog — Tips & Guides for Gym Owners"
+  ogDescription="Practical guides for gym owners on digital check-ins, subscription management, member retention, and growing your fitness business."
+  canonicalUrl="https://gym247.in/blog/"
+  jsonLd={jsonLd}
+>
+  <main>
+    <section class="max-w-6xl mx-auto px-4 pt-20 pb-16 text-center">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight"><span class="text-brand">Gym</span><span class="text-dark">247</span> Blog</h1>
+        <p class="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">Practical guides for gym owners on digital check-ins, gym member retention, gym billing, and growing your fitness business — written by people who run gyms themselves.</p>
+        <p class="text-sm text-gray-400 max-w-2xl mx-auto">New articles on gym management software, membership management, WhatsApp reminders, and subscription tracking. Tips you can apply today, no technical skills needed.</p>
+      </div>
+    </section>
+
+    <section class="max-w-3xl mx-auto px-4 pb-24">
+      <div class="space-y-8">
+        {sortedPosts.map((post) => {
+          const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          return (
+            <article class="group rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow bg-white">
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-xs text-gray-400">
+                  <time datetime={post.data.pubDate.toISOString().split('T')[0]}>{formattedDate}</time>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold leading-tight group-hover:text-brand transition-colors">
+                  <a href={`/blog/posts/${post.id}`} class="hover:underline decoration-2 underline-offset-4">{post.data.title}</a>
+                </h2>
+                <p class="text-gray-500 text-sm leading-relaxed">{post.data.description}</p>
+                <a href={`/blog/posts/${post.id}`} class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline decoration-2 underline-offset-4">
+                  Read article <span class="text-lg leading-none">→</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+</BaseLayout>
