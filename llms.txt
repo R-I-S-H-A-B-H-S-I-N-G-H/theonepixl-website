@@ -1,0 +1,30 @@
+# Gym247 — Gym Management Software
+
+> Gym247 is modern, browser-based gym management software designed for gym owners in India to replace paper registers with digital check-ins, automate WhatsApp fee reminders, manage staff permissions, and track subscription revenue.
+
+## Key Features
+
+- **WhatsApp Fee Reminders & Notifications:** Send automated WhatsApp alerts for payment due dates, membership expiries, onboarding welcome messages, and renewal confirmations.
+- **Digital QR & Link Check-Ins:** Members check in using a simple web link or QR code poster on their phone. Zero app installation required for members.
+- **Staff & Trainer Access Control:** Create staff sub-accounts with custom permissions so trainers and front-desk staff can check members in without viewing financial or owner analytics.
+- **Member & Subscription Tracking:** Assign flexible plans, manage member profiles, track active vs. expiring memberships, and log payment history.
+- **Revenue Analytics Dashboard:** Real-time dashboard showing monthly revenue trends, total check-ins, active members, and overdue payments at a glance.
+- **Multi-Location Support:** Switch seamlessly between multiple gym branches under a single owner login.
+
+## Pricing
+
+- **Free Forever Plan:** ₹0 (Includes up to 75 subscribers, 5 plan templates, and digital QR check-ins. No staff accounts or WhatsApp reminders).
+- **Pro Plan (Early Bird Offer):** ₹1 for 90 days (Includes up to 200 subscribers, 25 plan templates, 5 staff accounts, and WhatsApp notifications). No credit card required.
+- **Basic Plan:** ₹499 / month (Up to 110 subscribers, 10 plan templates, 2 staff accounts, WhatsApp expiry reminders).
+- **Business Plan:** ₹1,799 / month (Up to 500 subscribers, 50 plan templates, 10 staff accounts, WhatsApp notifications).
+
+## Target Audience
+
+Gym owners, fitness studio operators, crossfit box owners, and health club managers in India looking for simple, mobile-friendly management software.
+
+## Key Links & Contact
+
+- **Website:** [https://gym247.in/](https://gym247.in/)
+- **Web App Login:** [https://app.gym247.in/login](https://app.gym247.in/login)
+- **WhatsApp Support:** [+91 84471 06922](https://wa.me/918447106922)
+- **Blog & Guides:** [https://gym247.in/blog/](https://gym247.in/blog/)

@@ -1,0 +1,11 @@
+# Legacy .html URLs -> canonical extensionless (301 permanent)
+# Cloudflare Pages also resolves /blog/posts/:slug natively
+/blog/posts/setup-digital-check-in.html /blog/posts/setup-digital-check-in 301
+/blog/posts/gym-software-india-guide.html /blog/posts/gym-software-india-guide 301
+/blog/posts/gym-software-dashboard-guide.html /blog/posts/gym-software-dashboard-guide 301
+/blog/posts/no-download-gym-software.html /blog/posts/no-download-gym-software 301
+/blog/posts/gym-management-software-india-comparison.html /blog/posts/gym-management-software-india-comparison 301
+/features/whatsapp-notifications.html /features/whatsapp-notifications 301
+/features/staff-management.html /features/staff-management 301
+/features/digital-qr-check-in.html /features/digital-qr-check-in 301
+/tools/whatsapp-templates.html /tools/whatsapp-templates 301

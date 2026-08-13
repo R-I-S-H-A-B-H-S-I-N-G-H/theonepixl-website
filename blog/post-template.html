@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  ══════════════════════════════════════════════════
+  GYM247 BLOG — POST TEMPLATE
+  ══════════════════════════════════════════════════
+
+  HOW TO USE THIS TEMPLATE:
+  1. Copy this file to blog/posts/your-post-slug.html
+  2. Find-and-replace all [PLACEHOLDER] values below
+  3. Add the new URL to sitemap.xml
+  4. Add a card to blog/index.html
+
+  PLACEHOLDERS TO REPLACE:
+  [POST_SLUG]          — URL-friendly slug (e.g. reduce-gym-no-shows)
+  [POST_TITLE]          — Full title with primary keyword (50-60 chars)
+  [META_DESCRIPTION]    — 150-160 char compelling summary
+  [DATE_PUBLISHED]      — YYYY-MM-DD
+  [DATE_MODIFIED]       — YYYY-MM-DD
+  [AUTHOR_NAME]         — Author name
+  [READ_TIME]           — e.g. "5 min read"
+  [CATEGORY]            — e.g. "Check-ins", "Member Retention", "Revenue"
+  [H1_TITLE]            — Same as POST_TITLE, no branding suffix
+  [INTRODUCTION]        — 2-3 sentences hooking the reader
+  [BODY_CONTENT]        — Main article HTML (h2, h3, p, ul, ol, blockquote)
+  [CONCLUSION]          — 2-3 sentences wrap-up + CTA
+
+  ══════════════════════════════════════════════════
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4GHF7VS77"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Z4GHF7VS77');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[POST_TITLE] — Gym247 Blog</title>
+<meta name="description" content="[META_DESCRIPTION]">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:title" content="[POST_TITLE]">
+<meta property="og:description" content="[META_DESCRIPTION]">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gym247.in/blog/posts/[POST_SLUG]">
+<meta property="og:image" content="https://gym247.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Gym247">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="[DATE_PUBLISHED]">
+<meta property="article:modified_time" content="[DATE_MODIFIED]">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[POST_TITLE]">
+<meta name="twitter:description" content="[META_DESCRIPTION]">
+<meta name="twitter:image" content="https://gym247.in/assets/og-image.png">
+
+<link rel="canonical" href="https://gym247.in/blog/posts/[POST_SLUG]">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+<link rel="icon" href="/assets/favicons/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'sans-serif'] },
+      colors: { brand: '#FF4500', dark: '#0a0a0a', light: '#fafafa' }
+    }
+  }
+}
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  ::selection { background: #FF4500; color: #fff; }
+  .article-content h2 { font-size: 1.5rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.025em; }
+  .article-content h3 { font-size: 1.2rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+  .article-content p { margin-bottom: 1.25rem; line-height: 1.75; color: #374151; }
+  .article-content ul, .article-content ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+  .article-content li { margin-bottom: 0.5rem; line-height: 1.75; color: #374151; }
+  .article-content a { color: #FF4500; text-decoration: underline; text-underline-offset: 3px; }
+  .article-content blockquote { border-left: 3px solid #FF4500; padding-left: 1.25rem; margin: 1.5rem 0; color: #6b7280; font-style: italic; }
+  .article-content .tip-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 0.75rem; padding: 1.25rem; margin: 1.5rem 0; }
+  .article-content .tip-box strong { color: #FF4500; }
+  .article-content .step { counter-increment: step; }
+  .article-content .step::before { content: "Step " counter(step) ": "; font-weight: 700; color: #FF4500; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://gym247.in/blog/posts/[POST_SLUG]/#article",
+      "headline": "[POST_TITLE]",
+      "description": "[META_DESCRIPTION]",
+      "url": "https://gym247.in/blog/posts/[POST_SLUG]",
+      "datePublished": "[DATE_PUBLISHED]",
+      "dateModified": "[DATE_MODIFIED]",
+      "author": { "@type": "Person", "name": "[AUTHOR_NAME]" },
+      "publisher": { "@id": "https://gym247.in/#organization" },
+      "image": "https://gym247.in/assets/og-image.png",
+      "wordCount": "1500"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gym247.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gym247.in/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "[POST_TITLE]" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="bg-white text-gray-900 antialiased font-sans">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-0 text-xl font-black tracking-tight">
+      <span class="text-brand">GYM</span><span class="text-dark">247</span>
+    </a>
+    <div class="flex items-center gap-4 text-sm font-medium">
+      <a href="/" class="text-gray-600 hover:text-dark transition-colors">Home</a>
+      <a href="/blog/" class="text-gray-600 hover:text-dark transition-colors">Blog</a>
+      <a href="https://app.gym247.in/login" class="bg-dark text-white px-5 py-2 rounded-xl hover:bg-gray-800 transition-colors font-semibold">Get Started</a>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<nav class="max-w-3xl mx-auto px-4 pt-6 pb-2 text-sm text-gray-400" aria-label="Breadcrumb">
+  <ol class="flex items-center gap-2">
+    <li><a href="/" class="hover:text-dark transition-colors">Home</a></li>
+    <li>/</li>
+    <li><a href="/blog/" class="hover:text-dark transition-colors">Blog</a></li>
+    <li>/</li>
+    <li class="text-gray-300 truncate">[POST_TITLE]</li>
+  </ol>
+</nav>
+
+<!-- ARTICLE -->
+<main>
+<article class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+  <header class="space-y-4 mb-10">
+    <div class="flex items-center gap-3 text-xs text-gray-400">
+      <time datetime="[DATE_PUBLISHED]">[DISPLAY_DATE]</time>
+      <span>·</span>
+      <span>[READ_TIME]</span>
+      <span>·</span>
+      <span>[CATEGORY]</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">[H1_TITLE]</h1>
+    <p class="text-lg text-gray-500 leading-relaxed">[META_DESCRIPTION]</p>
+    <div class="flex items-center gap-3 pt-2">
+      <div class="size-10 rounded-full bg-brand/10 flex items-center justify-center">
+        <span class="text-brand text-xs font-bold">[AUTHOR_INITIALS]</span>
+      </div>
+      <div>
+        <p class="text-sm font-semibold">[AUTHOR_NAME]</p>
+        <p class="text-xs text-gray-400"><span class="text-brand">Gym</span><span class="text-dark">247</span> Team</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-content">
+
+    [BODY_CONTENT]
+
+  </div>
+
+  <div class="mt-12 p-6 rounded-2xl bg-dark text-white text-center space-y-4">
+    <p class="text-lg font-bold">Ready to manage your gym from your phone?</p>
+    <p class="text-gray-400 text-sm max-w-sm mx-auto">Early bird: ₹1 for 90 days. Set up in under 2 minutes.</p>
+    <a href="https://app.gym247.in/login" class="inline-block bg-brand hover:bg-brand/90 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg shadow-brand/25">
+      Get Started Free →
+    </a>
+  </div>
+
+</article>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-gray-100 py-12">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-0 font-black tracking-tight">
+      <span class="text-brand">GYM</span><span class="text-dark">247</span>
+    </a>
+    <div class="flex items-center gap-6 text-sm text-gray-500">
+      <a href="/" class="hover:text-dark transition-colors">Home</a>
+      <a href="/blog/" class="hover:text-dark transition-colors">Blog</a>
+      <a href="https://app.gym247.in/login" class="hover:text-dark transition-colors">Get Started</a>
+      <a href="https://wa.me/918447106922?text=Hi%20Gym247%21%20I%20want%20to%20know%20more%20about%20the%20early%20bird%20offer." target="_blank" rel="noopener" class="hover:text-dark transition-colors">Chat on WhatsApp</a>
+    </div>
+    <p class="text-xs text-gray-400">Built for gym owners, by gym owners.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/918447106922?text=Hi%20Gym247%21%20I%20want%20to%20know%20more%20about%20the%20early%20bird%20offer." target="_blank" rel="noopener" aria-label="Chat with Gym247 on WhatsApp" class="fixed bottom-6 right-6 z-40 size-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg shadow-black/20 hover:scale-105 transition-transform">
+  <svg viewBox="0 0 24 24" class="size-7 fill-white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+</body>
+</html>
